@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENT/Airway/Face Digest — Sunday, December 7, 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F5EF;
+    --surface: #ffffff;
+    --border: #B8C9BC;
+    --border-strong: #8FA897;
+    --border-soft: #D5DFD5;
+    --hairline: #E4EAE2;
+    --text: #131A15;
+    --text-mid: #3F4A42;
+    --text-dim: #6E7A70;
+    --text-faint: #A5AEA6;
+    --forest: #1A4730;
+    --forest-deep: #103022;
+    --forest-mid: #2F6B49;
+    --forest-soft: #57966F;
+    --forest-tint: #E4ECE3;
+    --forest-tint-strong: #D2DFD2;
+    --forest-line: #98B49E;
+    --s5-bg: #C5DFC8;  --s5-fg: #103022;  --s5-bd: #3F7A52;
+    --s4-bg: #D9E2B8;  --s4-fg: #3D4D17;  --s4-bd: #7A8E43;
+    --s3-bg: #F4E3A5;  --s3-fg: #5E4308;  --s3-bd: #C19E3A;
+    --s2-bg: #F5C99A;  --s2-fg: #7A3712;  --s2-bd: #C57A39;
+    --s1-bg: #F0A8A4;  --s1-fg: #6E141A;  --s1-bd: #B94D49;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; line-height: 1.5; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .serif { font-family: 'Source Serif 4', Georgia, serif; }
+  .paper-grain { position: fixed; inset: 0; z-index: 0; pointer-events: none; background-image: radial-gradient(circle at 25% 25%, rgba(26,71,48,0.05) 0%, transparent 50%), radial-gradient(circle at 80% 75%, rgba(26,71,48,0.03) 0%, transparent 55%); }
+  header { position: sticky; top: 0; z-index: 50; border-bottom: 2px solid var(--forest); background: rgba(247,245,239,0.94); backdrop-filter: blur(10px); }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; height: 80px; gap: 2rem; }
+  .logo-block { display: flex; align-items: center; gap: 1rem; }
+  .logo { width: 48px; height: 48px; border-radius: 8px; background: var(--forest-deep); color: #fff; display: flex; align-items: center; justify-content: center; border: 2px solid var(--forest); }
+  .logo svg { width: 24px; height: 24px; }
+  .brand-title { font-family: 'Source Serif 4', serif; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.015em; color: var(--forest-deep); }
+  .brand-sub { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.28em; color: var(--forest-mid); text-transform: uppercase; margin-top: 3px; }
+  .header-right { display: flex; align-items: center; gap: 1rem; }
+  .status-pill { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; border: 1.5px solid var(--forest-line); border-radius: 6px; background: var(--forest-tint); font-size: 0.6875rem; color: var(--forest-deep); font-weight: 600; }
+  .pulse-dot { width: 7px; height: 7px; background: var(--forest); border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: 0.4 } }
+  main { position: relative; z-index: 10; padding: 3rem 0 5rem; }
+  .report-head { border-bottom: 2px solid var(--forest); padding-bottom: 2.5rem; margin-bottom: 3rem; display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; align-items: flex-end; }
+  .head-status { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--forest-deep); margin-bottom: 1.25rem; padding: 0.3rem 0.75rem 0.3rem 0.55rem; background: var(--forest-tint); border: 1.5px solid var(--forest-line); border-radius: 999px; }
+  .head-status-text { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; }
+  .head-title { font-family: 'Source Serif 4', serif; font-size: 3.25rem; font-weight: 700; letter-spacing: -0.025em; line-height: 1.02; margin-bottom: 1rem; color: var(--forest-deep); }
+  .head-meta { display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: 0.875rem; color: var(--text-mid); font-weight: 500; }
+  .head-meta-item { display: flex; align-items: center; gap: 0.5rem; }
+  .head-meta-item svg { width: 14px; height: 14px; color: var(--forest-mid); }
+  .scope-tag { color: var(--forest); font-family: 'JetBrains Mono', monospace; font-size: 0.8125rem; font-weight: 600; }
+  .stats { display: flex; gap: 0; border: 2px solid var(--forest); border-radius: 10px; overflow: hidden; background: var(--surface); }
+  .stat { padding: 1rem 1.5rem; text-align: right; min-width: 110px; }
+  .stat + .stat { border-left: 2px solid var(--forest); }
+  .stat-label { display: block; font-size: 0.625rem; font-weight: 700; color: var(--forest-mid); text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 0.5rem; }
+  .stat-value { font-family: 'Source Serif 4', serif; font-size: 2.5rem; font-weight: 700; line-height: 1; color: var(--forest-deep); }
+  .stat-value.accent { color: var(--forest); }
+  .grid-12 { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3rem; }
+  .col-must { grid-column: span 5; }
+  .col-noted { grid-column: span 7; }
+  @media (max-width: 900px) { .col-must, .col-noted { grid-column: span 12; } .head-title { font-size: 2.25rem; } .grid-12 { gap: 2rem; } }
+  .section-label { display: flex; align-items: center; gap: 0.875rem; margin-bottom: 1.75rem; }
+  .section-label-text { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; white-space: nowrap; }
+  .section-label-text.primary { color: var(--forest-deep); }
+  .section-label-text.secondary { color: var(--forest-mid); }
+  .section-rule { height: 2px; flex: 1; background: var(--forest); }
+  .section-rule.soft { background: var(--forest-soft); }
+  .must-card { position: relative; overflow: hidden; border: 2px solid var(--forest); border-radius: 10px; background: var(--surface); padding: 1.75rem; transition: all 0.2s; margin-bottom: 1.5rem; box-shadow: 0 2px 0 var(--forest-deep); }
+  .must-card:hover { border-color: var(--forest-deep); box-shadow: 0 6px 20px -6px rgba(16,48,34,0.25); transform: translateY(-1px); }
+  .must-card .accent-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--forest); }
+  .must-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+  .must-meta-left { font-family: 'JetBrains Mono', monospace; font-size: 0.6875rem; color: var(--forest-deep); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+  .score-box { display: inline-flex; align-items: baseline; gap: 0.375rem; padding: 0.45rem 0.75rem; border-radius: 6px; border: 2px solid; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+  .score-box .score-num { font-size: 1rem; line-height: 1; }
+  .score-box .score-of { font-size: 0.625rem; opacity: 0.7; }
+  .score-box[data-score="5"] { background: var(--s5-bg); color: var(--s5-fg); border-color: var(--s5-bd); }
+  .score-box[data-score="4"] { background: var(--s4-bg); color: var(--s4-fg); border-color: var(--s4-bd); }
+  .score-box[data-score="3"] { background: var(--s3-bg); color: var(--s3-fg); border-color: var(--s3-bd); }
+  .score-box[data-score="2"] { background: var(--s2-bg); color: var(--s2-fg); border-color: var(--s2-bd); }
+  .badges-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+  .badge { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.3rem 0.55rem; border-radius: 4px; font-size: 0.625rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; border: 1.5px solid; }
+  .badge-type { background: #F1F2EC; border-color: var(--border); color: var(--text-mid); }
+  .badge-novel { background: var(--forest); border-color: var(--forest-deep); color: #ffffff; }
+  .badge-novel::before { content: '✦'; font-size: 0.75rem; line-height: 1; }
+  .must-title { font-family: 'Source Serif 4', serif; font-size: 1.2rem; font-weight: 700; line-height: 1.32; color: var(--forest-deep); margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+  .must-authors { font-size: 0.75rem; color: var(--text-dim); margin-bottom: 1rem; line-height: 1.5; padding-bottom: 1rem; border-bottom: 1px dashed var(--border-soft); }
+  .must-authors .senior { color: var(--forest-mid); font-weight: 600; }
+  .summary-section { margin-bottom: 0.875rem; font-size: 0.875rem; line-height: 1.6; color: var(--text-mid); }
+  .summary-section:last-child { margin-bottom: 0; }
+  .summary-section h4 { font-family: 'Inter', sans-serif; font-size: 0.625rem; font-weight: 700; color: var(--forest); text-transform: uppercase; letter-spacing: 0.18em; margin-bottom: 0.35rem; }
+  .must-rationale { margin-top: 1.25rem; display: flex; align-items: flex-start; gap: 0.625rem; padding: 0.875rem 1rem; background: var(--forest-tint); border: 1.5px solid var(--forest-line); border-left-width: 4px; border-radius: 6px; font-size: 0.8125rem; color: var(--forest-deep); line-height: 1.55; }
+  .must-rationale svg { width: 15px; height: 15px; margin-top: 1px; color: var(--forest); flex-shrink: 0; }
+  .must-rationale strong { color: var(--forest-deep); font-weight: 700; }
+  .must-actions { margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .link-pill { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.6875rem; font-weight: 600; color: var(--forest-deep); text-decoration: none; padding: 0.45rem 0.7rem; border: 1.5px solid var(--forest-line); border-radius: 4px; background: var(--surface); transition: all 0.15s; }
+  .link-pill:hover { color: #fff; border-color: var(--forest); background: var(--forest); }
+  .link-pill svg { width: 11px; height: 11px; }
+  .noted-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  .noted-item { border: 1.5px solid var(--border); border-left: 4px solid var(--forest-soft); border-radius: 6px; background: var(--surface); padding: 1rem 1.125rem; transition: all 0.15s; }
+  .noted-item:hover { border-left-color: var(--forest); border-color: var(--forest-line); transform: translateX(2px); }
+  .noted-head { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.55rem; flex-wrap: wrap; }
+  .score-chip { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 24px; padding: 0 0.45rem; border-radius: 4px; border: 1.5px solid; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 700; }
+  .score-chip[data-score="5"] { background: var(--s5-bg); color: var(--s5-fg); border-color: var(--s5-bd); }
+  .score-chip[data-score="4"] { background: var(--s4-bg); color: var(--s4-fg); border-color: var(--s4-bd); }
+  .score-chip[data-score="3"] { background: var(--s3-bg); color: var(--s3-fg); border-color: var(--s3-bd); }
+  .score-chip[data-score="2"] { background: var(--s2-bg); color: var(--s2-fg); border-color: var(--s2-bd); }
+  .badge-type-mini { font-family: 'Inter', sans-serif; font-size: 0.5625rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-mid); padding: 0.2rem 0.45rem; background: #F1F2EC; border: 1px solid var(--border-soft); border-radius: 3px; }
+  .noted-title { font-family: 'Source Serif 4', serif; font-size: 1rem; font-weight: 700; color: var(--forest-deep); line-height: 1.32; margin-bottom: 0.5rem; }
+  .noted-summary { font-size: 0.8125rem; color: var(--text-mid); line-height: 1.6; }
+  .noted-source { margin-top: 0.625rem; font-family: 'JetBrains Mono', monospace; font-size: 0.5625rem; color: var(--forest-mid); font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; padding-top: 0.5rem; border-top: 1px dashed var(--border-soft); }
+  footer.report-footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 2px solid var(--forest); display: flex; justify-content: space-between; align-items: center; font-size: 0.625rem; color: var(--forest-mid); font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; flex-wrap: wrap; gap: 1rem; }
+  .policy-section { margin-bottom: 3rem; }
+  .policy-empty { font-size: 0.875rem; color: var(--text-dim); font-style: italic; padding: 0.5rem 0; }
+  .policy-grid { display: flex; flex-direction: column; gap: 1rem; }
+  .policy-card { border: 1.5px solid var(--border); border-left: 4px solid var(--forest-soft); border-radius: 8px; background: var(--surface); padding: 1.125rem 1.25rem; }
+  .policy-card.policy-critical { border: 2px solid var(--forest); border-left: 6px solid var(--forest); background: var(--forest-tint); }
+  .policy-meta { display: flex; align-items: center; gap: 0.625rem; font-family: 'JetBrains Mono', monospace; font-size: 0.6875rem; margin-bottom: 0.5rem; }
+  .policy-source { font-weight: 700; color: var(--forest-deep); padding: 0.2rem 0.45rem; background: var(--surface); border: 1.5px solid var(--forest-line); border-radius: 4px; letter-spacing: 0.05em; }
+  .policy-tier { font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.2rem 0.45rem; border-radius: 4px; border: 1.5px solid; }
+  .policy-tier-critical { background: var(--forest); color: #fff; border-color: var(--forest-deep); }
+  .policy-tier-notable { background: #F1F2EC; color: var(--text-mid); border-color: var(--border); }
+  .policy-date { color: var(--text-dim); margin-left: auto; }
+  .policy-title { font-family: 'Source Serif 4', serif; font-size: 1.0625rem; font-weight: 700; color: var(--forest-deep); margin-bottom: 0.4rem; line-height: 1.3; }
+  .policy-summary { font-size: 0.875rem; color: var(--text-mid); line-height: 1.55; margin-bottom: 0.75rem; }
+</style>
+</head>
+<body>
+<div class="paper-grain"></div>
+<header>
+  <div class="container header-inner">
+    <div class="logo-block">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+      </div>
+      <div>
+        <div class="brand-title">ENT / Airway / Face Digest</div>
+        <div class="brand-sub">Daily Literature Brief</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="status-pill">
+        <div class="pulse-dot"></div>
+        <span class="mono" style="font-size:0.6875rem;letter-spacing:0.12em;">RUN OK · 05:11 ET</span>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="container">
+    <div class="report-head">
+      <div>
+        <div class="head-status">
+          <div class="pulse-dot"></div>
+          <span class="head-status-text">Curated by Sonnet 4.6</span>
+        </div>
+        <h1 class="head-title">Sunday, December 7, 2026</h1>
+        <div class="head-meta">
+          <div class="head-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span>EDAT range: November 30, 2026 – December 7, 2026</span>
+          </div>
+          <div class="head-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>
+            <span class="scope-tag">10 PubMed queries · ENT/Airway/Face/Peds</span>
+          </div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label">Surfaced</span>
+          <span class="stat-value">1092</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Made Cut</span>
+          <span class="stat-value accent">17</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Must Read</span>
+          <span class="stat-value">5</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="policy-section">
+      <div class="section-label">
+        <div class="section-rule"></div>
+        <span class="section-label-text primary">Policy &amp; Practice Updates · 0</span>
+      </div>
+      
+        <p class="policy-empty">No new policy updates this week. (CMS newsroom returned 404; HHS returned 403; AAO-HNS most recent items predated the 7-day window.)</p>
+      
+    </section>
+
+    <div class="grid-12">
+      <section class="col-must">
+        <div class="section-label">
+          <div class="section-rule"></div>
+          <span class="section-label-text primary">Must Read · 5</span>
+        </div>
+        
+        <div class="must-card">
+          <div class="accent-bar"></div>
+          <div class="must-meta-row">
+            <span class="must-meta-left">01 · Oral Oncology</span>
+            <div class="score-box" data-score="5">
+              <span class="score-num">5</span><span class="score-of">/5</span>
+            </div>
+          </div>
+          <div class="badges-row">
+            <span class="badge badge-type">Meta-Analysis</span><span class="badge badge-type">563,664 patients</span>
+            
+          </div>
+          <h3 class="must-title">Positive resection margins in oral cavity squamous cell carcinomas: a systematic review and meta-analysis of margin status over 4 and a half decades (1980 to 2025)</h3>
+          <div class="must-authors">Borkhetaria PP, Kapustin JE, Comess SR et al. … <span class="senior">Urken ML (senior, THANC Foundation / Department of Otolaryngology-Head and Neck Surgery, Mount Sinai)</span></div>
+          
+          <div class="summary-section">
+            <h4>BACKGROUND</h4>
+            <p>Margin status is the most important modifiable prognostic factor in oral cavity squamous cell carcinoma (OCSCC), yet no universally accepted definition of margin clearance exists. Prior reviews were limited in scope, and PM rate estimates vary widely (5–20%) in the literature, impeding cross-study comparison and quality benchmarking.</p>
+          </div>
+          
+          <div class="summary-section">
+            <h4>METHODS</h4>
+            <p>Systematic review and meta-analysis (PRISMA) of PubMed/MEDLINE, Embase, and Cochrane from inception through April 18, 2025. Included studies reporting margin rates in OCSCC. Pooled incidence calculated by inverse variance method. Subgroup analyses by margin definition, pT stage, sampling technique (intraoperative/specimen-driven), disease status (primary vs. recurrent), geography, and decade.</p>
+          </div>
+          
+          <div class="summary-section">
+            <h4>RESULTS</h4>
+            <p>236 studies comprising 563,664 patients were included. Pooled positive margin (PM) rate: 13% (95% CI 12–15%); pooled close margin (CM) rate: 28% (95% CI 24–31%). PM rates varied by definition: 11–23%. T3/T4 tumors had twice the PM risk vs. T1/T2 (RR 2.02). Recurrent-disease resections had significantly higher PM rates than primary resections (27% vs. 13%, p&lt;0.0001), though only 2 studies reported recurrent disease data vs. 99 for primary.</p>
+          </div>
+          
+          <div class="summary-section">
+            <h4>LIMITATIONS</h4>
+            <p>Significant heterogeneity across studies for both PM (I²&gt;80%) and CM rates. Very limited data on recurrent disease (n=2 studies). No standardized margin sampling protocol to compare across eras or institutions. Geographic and temporal heterogeneity in surgical practice.</p>
+          </div>
+          
+          <div class="summary-section">
+            <h4>CLINICAL TAKEAWAY</h4>
+            <p>One in eight OCSCC resections yields a positive margin — higher than commonly assumed — and over a quarter produce close margins, both outcomes known to worsen survival. The 11–23% range driven purely by definition differences underscores that surgeons using different thresholds cannot meaningfully compare their data. Institutions should audit their PM rate against this 13% benchmark and standardize a margin protocol. Advanced T stage should heighten intraoperative vigilance, and cases going back for recurrent disease warrant heightened expectation of incomplete resection.</p>
+          </div>
+          
+          <div class="must-rationale">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span><strong>Why score 5:</strong> Meta-analysis of 236 studies and 563,664 patients in Oral Oncology, with senior author Urken ML (prominent H&amp;N surgical oncologist at Mount Sinai/THANC). Pooled PM rate 13% — higher than many assume — with direct quality-improvement and guideline implications.</span>
+          </div>
+          <div class="must-actions">
+            <a class="link-pill" href="https://pubmed.ncbi.nlm.nih.gov/43111127" target="_blank" rel="noopener">PMID 43111127
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+            </a>
+            <a class="link-pill" href="https://doi.org/10.1016/j.oraloncology.2026.108221" target="_blank" rel="noopener">DOI</a>
+            <button class="link-pill copy-pmid" data-pmid="43111127" type="button">📋 Copy PMID</button>
+          </div>
+        </div>
+        
+        <div class="must-card">
+          <div class="accent-bar"></div>
+          <div class="must-meta-row">
+            <span class="must-meta-left">02 · Nature Communications</span>
+            <div class="score-box" data-score="5">
+              <span class="score-num">5</span><span class="score-of">/5</span>
+            </div>
+          </div>
+          <div class="badges-row">
+            <span class="badge badge-type">RCT</span><span class="badge badge-type">n=322</span><span class="badge badge-type">Multicenter</span>
+            
+          </div>
+          <h3 class="must-title">A randomized trial of supported versus self-fitting over-the-counter hearing aids in older adults</h3>
+          <div class="must-authors">Jiang F, Chen S, Dayimu A et al. … <span class="senior">Xu L (senior, Shandong Provincial ENT Hospital, Shandong University, Jinan, China)</span></div>
+          
+          <div class="summary-section">
+            <h4>BACKGROUND</h4>
+            <p>Over-the-counter (OTC) hearing aids — now commercially available in the US — may democratize hearing care access, but older adults vary widely in their ability to self-fit and manage devices without professional support. The optimal support model (self-fitting vs. professional guidance) has not been established in a randomized trial.</p>
+          </div>
+          
+          <div class="summary-section">
+            <h4>METHODS</h4>
+            <p>Multicenter, three-arm, pragmatic RCT at 10 community health centers in three Chinese cities. 322 adults aged ≥50 with untreated bilateral hearing loss randomized 1:1:1 to: (1) pure self-fitting, (2) primary care physician support, or (3) remote audiologist support. Outcome assessors and statisticians were masked. Primary outcome: Abbreviated Profile of Hearing Aid Benefit (APHAB) at 3 months; secondary outcomes included hearing-related QoL, speech recognition, device use, and cost-effectiveness (ICER/QALY) at 12 months.</p>
+          </div>
+          
+          <div class="summary-section">
+            <h4>RESULTS</h4>
+            <p>Both supported models outperformed self-fitting at 3 months: adjusted MD 12.20 (95% CI 7.18–17.22) for remote audiologist support and 9.71 (4.74–14.67) for physician support. Benefits in hearing-related QoL, satisfaction, speech recognition, and device use all favored supported models and persisted at 12 months. ICER: $167.16/QALY for physician support (highly cost-effective), $361.17/QALY for remote audiologist support. No serious adverse events attributable to the intervention. One self-fitting participant died of unrelated stroke.</p>
+          </div>
+          
+          <div class="summary-section">
+            <h4>LIMITATIONS</h4>
+            <p>Chinese community health center setting may limit direct generalizability to US adults (different hearing aid market, healthcare structure, cultural background). No sham-support arm to quantify non-specific effects of contact. 12-month durability data present but no longer-term follow-up. Sample excludes severe/profound HL.</p>
+          </div>
+          
+          <div class="summary-section">
+            <h4>CLINICAL TAKEAWAY</h4>
+            <p>Pure self-fitting is the least effective OTC hearing aid model for older adults; even brief primary care physician involvement is highly cost-effective ($167/QALY) and feasible without specialist training. As the US OTC hearing aid market matures, this trial supports a &#39;hybrid care&#39; model: OTC device paired with structured primary care or teleaudiology support, rather than fully self-managed. Audiologists should develop scalable check-in protocols for OTC users, and health systems should consider reimbursement for brief supportive visits.</p>
+          </div>
+          
+          <div class="must-rationale">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span><strong>Why score 5:</strong> Three-arm pragmatic RCT (n=322) in Nature Communications addressing the most pressing question in hearing access: how much professional support do OTC hearing aid users need? Highly cost-effective ($167/QALY for physician support), with benefits persisting at 12 months. Directly applicable to US OTC hearing aid policy landscape.</span>
+          </div>
+          <div class="must-actions">
+            <a class="link-pill" href="https://pubmed.ncbi.nlm.nih.gov/43108156" target="_blank" rel="noopener">PMID 43108156
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+            </a>
+            <a class="link-pill" href="https://doi.org/10.1038/s41467-026-78833-x" target="_blank" rel="noopener">DOI</a>
+            <button class="link-pill copy-pmid" data-pmid="43108156" type="button">📋 Copy PMID</button>
+          </div>
+        </div>
+        
+        <div class="must-card">
+          <div class="accent-bar"></div>
+          <div class="must-meta-row">
+            <span class="must-meta-left">03 · Otolaryngology — Head and Neck Surgery</span>
+            <div class="score-box" data-score="4">
+              <span class="score-num">4</span><span class="score-of">/5</span>
+            </div>
+          </div>
+          <div class="badges-row">
+            <span class="badge badge-type">Systematic Review</span><span class="badge badge-type">40 studies</span>
+            
+          </div>
+          <h3 class="must-title">Intraoperative Facial Nerve EMG Monitoring in Skull Base and Otologic Surgery: A Systematic Review</h3>
+          <div class="must-authors">Verma S, Gaddam S, Coomar P et al. … <span class="senior">Perez E (senior, Department of Otolaryngology-Head and Neck Surgery, Icahn School of Medicine at Mount Sinai, New York)</span></div>
+          
+          <div class="summary-section">
+            <h4>BACKGROUND</h4>
+            <p>Intraoperative facial nerve EMG monitoring is standard in skull base and acoustic neuroma surgery, but predictive parameter definitions (stimulation threshold, amplitude, train time) vary widely across institutions. No consensus on which parameters or cutoff values best predict postoperative House-Brackmann (HB) function. Standardization is needed to allow cross-institutional comparison.</p>
+          </div>
+          
+          <div class="summary-section">
+            <h4>METHODS</h4>
+            <p>PROSPERO-registered SR following PRISMA 2020. PubMed, Web of Science, Embase searched from inception through August 15, 2025. Inclusion: human clinical studies correlating intraoperative EMG with postoperative facial nerve outcomes in otologic or lateral skull base surgery. 40 studies included; 39 skull base, 1 otologic. HB scale was the primary outcome in most. Risk of bias assessed by QUADAS-2.</p>
+          </div>
+          
+          <div class="summary-section">
+            <h4>RESULTS</h4>
+            <p>Most commonly reported EMG parameters: stimulation threshold (t-TH, n=31 studies), triggered compound muscle action potential amplitude (t-Amp, n=16), free-run EMG train time (FR-TT, n=13), and amplitude ratio (t-Ratio, n=13). Stimulation threshold, free-run EMG train time, and A-train activity were most consistently associated with postoperative facial nerve outcomes. QUADAS-2 found predominantly low risk of bias, with unclear risk in the index test domain (9 studies) primarily due to lack of predefined cutoffs.</p>
+          </div>
+          
+          <div class="summary-section">
+            <h4>LIMITATIONS</h4>
+            <p>Only one included study assessed otologic (non-skull base) surgery — a critical gap. Heterogeneous cutoff definitions prevent meta-analysis. Level 3 evidence throughout. Unclear blinding of EMG interpreter to outcome in some studies.</p>
+          </div>
+          
+          <div class="summary-section">
+            <h4>CLINICAL TAKEAWAY</h4>
+            <p>Stimulation threshold remains the most validated single EMG predictor of postoperative facial nerve function in skull base surgery. No validated cutoff exists that applies across institutions. The near-complete absence of otologic surgery data (1 of 40 studies) is a critical knowledge gap: thresholds derived from acoustic neuroma literature may not apply to cholesteatoma, stapedectomy, or other otologic procedures. Neurotology programs should audit their own intraoperative monitoring protocols against this framework and prioritize standardized cutoff reporting.</p>
+          </div>
+          
+          <div class="must-rationale">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span><strong>Why score 4:</strong> PROSPERO-registered systematic review in Otolaryngology-H&amp;N Surgery (AAO-HNS flagship journal), from Icahn/Mount Sinai. Directly answers the most common intraoperative monitoring question in neurotology and skull base surgery — which EMG parameters actually predict outcomes — with a critical finding that otologic surgery data is nearly absent.</span>
+          </div>
+          <div class="must-actions">
+            <a class="link-pill" href="https://pubmed.ncbi.nlm.nih.gov/43130022" target="_blank" rel="noopener">PMID 43130022
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+            </a>
+            <a class="link-pill" href="https://doi.org/10.1002/ohn.70527" target="_blank" rel="noopener">DOI</a>
+            <button class="link-pill copy-pmid" data-pmid="43130022" type="button">📋 Copy PMID</button>
+          </div>
+        </div>
+        
+        <div class="must-card">
+          <div class="accent-bar"></div>
+          <div class="must-meta-row">
+            <span class="must-meta-left">04 · Sleep &amp; Breathing</span>
+            <div class="score-box" data-score="4">
+              <span class="score-num">4</span><span class="score-of">/5</span>
+            </div>
+          </div>
+          <div class="badges-row">
+            <span class="badge badge-type">Systematic Review</span><span class="badge badge-type">n=1,424</span>
+            
+          </div>
+          <h3 class="must-title">Impact of cardiometabolic and psychiatric comorbidities on hypoglossal nerve stimulation outcomes in obstructive sleep apnea: a systematic review</h3>
+          <div class="must-authors">Ahmed AS, Mosavian R, Shafik J et al. … <span class="senior">Gibber MJ (senior, Department of Otorhinolaryngology-Head and Neck Surgery, Montefiore Medical Center, Bronx, NY)</span></div>
+          
+          <div class="summary-section">
+            <h4>BACKGROUND</h4>
+            <p>Hypoglossal nerve stimulation (HNS/HGNS) is an increasingly adopted surgical alternative for CPAP-intolerant OSA patients. Candidates frequently carry cardiometabolic and psychiatric burdens; however, it is unclear whether hypertension, type 2 diabetes (T2DM), or depression modifies treatment response or device adherence — information essential for pre-surgical counseling and patient selection.</p>
+          </div>
+          
+          <div class="summary-section">
+            <h4>METHODS</h4>
+            <p>Systematic review of PubMed, Embase, and Web of Science through September 24, 2026. 1,850 total results; 11 studies meeting predefined eligibility criteria included, encompassing 1,424 patients (mean age 60.4 years; 78.6% male). Baseline comorbidity burden: diabetes 14.4%, hypertension 46.1%, depression 37.8%. Primary outcomes: postoperative AHI improvement, device adherence, and patient-reported measures.</p>
+          </div>
+          
+          <div class="summary-section">
+            <h4>RESULTS</h4>
+            <p>Hypertension demonstrated the strongest association with outcome modification: pooled analysis showed higher postoperative AHI compared with non-hypertensive patients — a physiologically attenuated response. Diabetes status was not associated with poorer AHI response or adherence. Depression did not predict physiologic response or device usage. Anxiety and psychological distress were significantly associated with reduced device adherence.</p>
+          </div>
+          
+          <div class="summary-section">
+            <h4>LIMITATIONS</h4>
+            <p>All included studies were observational; no RCTs. Heterogeneous definitions of comorbidities and outcomes across studies. Only 11 qualifying studies for a relatively new procedure. Data on psychiatric nuance (anxiety vs. depression) were limited.</p>
+          </div>
+          
+          <div class="summary-section">
+            <h4>CLINICAL TAKEAWAY</h4>
+            <p>Hypertensive OSA patients may have attenuated AHI reduction after HNS — worth factoring into pre-operative expectations and outcome benchmarks. Patients with anxiety or psychological distress need proactive adherence support (structured follow-up, behavioral coaching) even if physiologic response is good. Diabetes and depression per se should not deter HNS candidacy. These findings should become part of the informed consent and pre-operative counseling framework for HNS candidates.</p>
+          </div>
+          
+          <div class="must-rationale">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span><strong>Why score 4:</strong> Systematic review addressing a clinically urgent question for sleep surgery practice: which comorbidities modify HNS outcomes. Senior author from Montefiore (prominent academic center). Practical finding that hypertension attenuates physiologic response and anxiety predicts poor adherence — directly actionable for patient selection and counseling.</span>
+          </div>
+          <div class="must-actions">
+            <a class="link-pill" href="https://pubmed.ncbi.nlm.nih.gov/43127151" target="_blank" rel="noopener">PMID 43127151
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+            </a>
+            <a class="link-pill" href="https://doi.org/10.1007/s11325-026-03866-x" target="_blank" rel="noopener">DOI</a>
+            <button class="link-pill copy-pmid" data-pmid="43127151" type="button">📋 Copy PMID</button>
+          </div>
+        </div>
+        
+        <div class="must-card">
+          <div class="accent-bar"></div>
+          <div class="must-meta-row">
+            <span class="must-meta-left">05 · Thyroid</span>
+            <div class="score-box" data-score="4">
+              <span class="score-num">4</span><span class="score-of">/5</span>
+            </div>
+          </div>
+          <div class="badges-row">
+            <span class="badge badge-type">Multicenter Retrospective Study</span><span class="badge badge-type">n=132</span>
+            
+          </div>
+          <h3 class="must-title">Redifferentiation of Refractory Thyroid Cancer of Follicular Origin: National French Experience of the ENDOCAN-TUTHYREF Network</h3>
+          <div class="must-authors">Lamartina L, Castellnou S, Schubert L et al. (ENDOCAN-TUTHYREF Network) … <span class="senior">ENDOCAN-TUTHYREF Network (senior, National French Network (multicenter))</span></div>
+          
+          <div class="summary-section">
+            <h4>BACKGROUND</h4>
+            <p>Radioiodine-refractory thyroid cancer (RAI-R TC) carries poor prognosis and limited systemic therapy options, all associated with substantial toxicity. Redifferentiation therapy — using targeted kinase inhibitors (especially MEK/BRAF inhibitors) to restore RAI uptake — has shown promise in prospective trials, but real-world efficacy data are limited.</p>
+          </div>
+          
+          <div class="summary-section">
+            <h4>METHODS</h4>
+            <p>VIEREDIFF: retrospective multicenter study from the ENDOCAN-TUTHYREF national network in France, including 132 patients with RAI-R TC of follicular origin treated 2014–2025 with targeted inhibitors followed by RAI therapy. Key endpoints: RAI uptake on post-therapy whole-body scan (WBS), radiological response (≥30% shrinkage), and real-world progression-free survival (PFS). Cox regression for PFS predictors.</p>
+          </div>
+          
+          <div class="summary-section">
+            <h4>RESULTS</h4>
+            <p>132 patients analyzed (median age 63 years; 85% with BRAF-mutated tumors). Complete RAI uptake in all metastatic lesions was the strongest predictor of prolonged PFS. Larger metastatic lesions tended toward poorer outcomes. Efficacy in this real-world cohort appeared slightly lower than prospective trial benchmarks, though direct comparison is limited by selection differences. The strategy appeared to delay the need for long-term systemic kinase inhibitor therapy.</p>
+          </div>
+          
+          <div class="summary-section">
+            <h4>LIMITATIONS</h4>
+            <p>Retrospective multicenter design with inherent selection bias. Variability in targeted therapy protocols across sites. French national network population may not reflect US or Asian practice patterns. Missing data on some patient characteristics. No control arm.</p>
+          </div>
+          
+          <div class="summary-section">
+            <h4>CLINICAL TAKEAWAY</h4>
+            <p>For RAI-refractory thyroid cancer patients, complete RAI uptake across all metastatic lesions after redifferentiation is the strongest marker of durable benefit. Real-world effectiveness is modestly lower than prospective trial data suggest, which should calibrate expectations at tumor board discussions. The strategy remains a valid approach to defer systemic kinase inhibitor toxicity in selected patients. H&amp;N endocrine tumor boards managing these patients should audit their redifferentiation candidacy criteria against this 132-patient cohort benchmark.</p>
+          </div>
+          
+          <div class="must-rationale">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span><strong>Why score 4:</strong> Largest real-world national cohort evaluating redifferentiation therapy for RAI-refractory thyroid cancer, published in Thyroid (ATA flagship journal). Multicenter ENDOCAN-TUTHYREF network data from 132 patients provides benchmark efficacy and PFS data beyond prospective trials, directly relevant to H&amp;N endocrine tumor boards.</span>
+          </div>
+          <div class="must-actions">
+            <a class="link-pill" href="https://pubmed.ncbi.nlm.nih.gov/43115079" target="_blank" rel="noopener">PMID 43115079
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+            </a>
+            
+            <button class="link-pill copy-pmid" data-pmid="43115079" type="button">📋 Copy PMID</button>
+          </div>
+        </div>
+        
+      </section>
+
+      <section class="col-noted">
+        <div class="section-label">
+          <span class="section-label-text secondary">Noted · 12</span>
+          <div class="section-rule soft"></div>
+        </div>
+        <div class="noted-grid">
+          
+          <div class="noted-item">
+            <div class="noted-head">
+              <span class="score-chip" data-score="3">3</span>
+              <span class="badge-type-mini">Retrospective Cohort</span><span class="badge-type-mini">n=874</span>
+            </div>
+            <div class="noted-title">Safety and Complications After Hyaluronic Acid Laryngeal Injection Augmentation</div>
+            <p class="noted-summary">Largest published safety dataset for hyaluronic acid (HA) vocal fold augmentation (n=874 patients, Cleveland Clinic Voice Center). Overall serious complication rate was low, with granuloma formation and inflammatory reactions characterizing the adverse event profile. HA augmentation appears safe in routine clinical practice, though inflammatory reactions may require additional intervention. Direct relevance to glottic insufficiency management.</p>
+            <div class="noted-source">JAMA Otolaryngology — Head &amp; Neck Surgery · PMID 43131053 · <button class="copy-pmid noted-copy" data-pmid="43131053" type="button">📋 Copy</button></div>
+          </div>
+          
+          <div class="noted-item">
+            <div class="noted-head">
+              <span class="score-chip" data-score="3">3</span>
+              <span class="badge-type-mini">Prospective Cohort</span><span class="badge-type-mini">n=54</span>
+            </div>
+            <div class="noted-title">Hyperbaric Oxygen as Third-Line Treatment for Sudden Sensorineural Hearing Loss After Failed Steroid Therapy</div>
+            <p class="noted-summary">Prospective cohort (n=54 ears, tertiary center) examining HBOT as strict third-line salvage for SSNHL after failure of both oral and intratympanic steroids. Using a dual absolute/proportional recovery framework, HBOT produced measurable audiometric benefit in a subgroup of steroid-nonresponders. Provides benchmark data for HBOT counseling in this specific treatment sequence, though sample size limits definitive conclusions on predictors of response.</p>
+            <div class="noted-source">Otology &amp; Neurotology · PMID 43138636 · <button class="copy-pmid noted-copy" data-pmid="43138636" type="button">📋 Copy</button></div>
+          </div>
+          
+          <div class="noted-item">
+            <div class="noted-head">
+              <span class="score-chip" data-score="3">3</span>
+              <span class="badge-type-mini">Prospective Cohort</span><span class="badge-type-mini">n=311</span>
+            </div>
+            <div class="noted-title">Triglyceride-glucose index is associated with postoperative recurrence in chronic rhinosinusitis with nasal polyps</div>
+            <p class="noted-summary">Prospective cohort of 311 CRSwNP patients post-ESS (Jan 2023–Dec 2024) finds the triglyceride-glucose (TyG) index — an insulin resistance proxy — independently predicts polyp recurrence, particularly in overweight/obese patients where eosinophil counts have limited predictive value. TyG may serve as a simple metabolic risk stratifier to guide surveillance intensity and patient counseling after sinus surgery.</p>
+            <div class="noted-source">Rhinology · PMID 43117334 · <button class="copy-pmid noted-copy" data-pmid="43117334" type="button">📋 Copy</button></div>
+          </div>
+          
+          <div class="noted-item">
+            <div class="noted-head">
+              <span class="score-chip" data-score="3">3</span>
+              <span class="badge-type-mini">Multicenter Retrospective</span><span class="badge-type-mini">n=41</span>
+            </div>
+            <div class="noted-title">Clinical characteristics and stratified management based on Chandler classification of orbital complications secondary to acute rhinosinusitis in children under 12 years old</div>
+            <p class="noted-summary">Multicenter retrospective review of 41 pediatric patients (&lt;12 years) with orbital complications of ARS, stratified by Chandler class. Describes distribution, management pathways, and imaging features. Provides a practical reference for Chandler-based decision-making in pediatric rhinogenic orbital complications, including which Chandler class reliably permits medical management vs. mandates surgical drainage.</p>
+            <div class="noted-source">American Journal of Otolaryngology · PMID 43118572 · <button class="copy-pmid noted-copy" data-pmid="43118572" type="button">📋 Copy</button></div>
+          </div>
+          
+          <div class="noted-item">
+            <div class="noted-head">
+              <span class="score-chip" data-score="3">3</span>
+              <span class="badge-type-mini">Systematic Review</span><span class="badge-type-mini">16 studies</span>
+            </div>
+            <div class="noted-title">Does material design and reprocessing impact biofilm formation on tracheostomy tubes?</div>
+            <p class="noted-summary">Systematic review (16 studies) examining whether tracheostomy tube material (silicone vs. PVC vs. metal) and reprocessing protocol affect biofilm formation. Findings suggest PVC tubes harbor significantly more biofilm than silicone, and standard reprocessing does not reliably eliminate biofilm. Relevant to tracheostomy management protocols in long-term airway patients; supports preference for silicone in patients at high biofilm/infection risk.</p>
+            <div class="noted-source">The Journal of Laryngology and Otology · PMID 43122621 · <button class="copy-pmid noted-copy" data-pmid="43122621" type="button">📋 Copy</button></div>
+          </div>
+          
+          <div class="noted-item">
+            <div class="noted-head">
+              <span class="score-chip" data-score="3">3</span>
+              <span class="badge-type-mini">Phase II Trial</span><span class="badge-type-mini">n=21</span>
+            </div>
+            <div class="noted-title">Tislelizumab plus gemcitabine-cisplatin induction chemotherapy followed by concurrent chemoradiotherapy for high-risk locally advanced nasopharyngeal carcinoma in a non-endemic region of China</div>
+            <p class="noted-summary">Single-center pilot Phase II study (n=21) of PD-1 inhibitor tislelizumab added to gemcitabine-cisplatin induction chemotherapy before concurrent chemoradiation for high-risk locally advanced NPC. Reports promising early antitumor activity and acceptable safety in a non-endemic population; sample too small for definitive conclusions but supports further Phase II/III development of this combination in Western NPC settings.</p>
+            <div class="noted-source">BMC Cancer · PMID 43127346 · <button class="copy-pmid noted-copy" data-pmid="43127346" type="button">📋 Copy</button></div>
+          </div>
+          
+          <div class="noted-item">
+            <div class="noted-head">
+              <span class="score-chip" data-score="3">3</span>
+              <span class="badge-type-mini">RCT</span><span class="badge-type-mini">n=27</span>
+            </div>
+            <div class="noted-title">Voice and Swallowing in Professional Voice Users: The Effect of Therapy Methods</div>
+            <p class="noted-summary">Three-arm RCT (n=27 professional voice users) comparing vocal hygiene (VH) alone vs. VH + vocal function exercises vs. VH + TENS. All groups improved; VH+TENS showed superior swallowing outcomes while VH+VFRE led voice-specific gains. The small sample and multiple comparisons limit generalizability, but the data are relevant for laryngologists managing professional voice users seeking non-surgical symptom relief.</p>
+            <div class="noted-source">Folia Phoniatrica et Logopaedica · PMID 43138137 · <button class="copy-pmid noted-copy" data-pmid="43138137" type="button">📋 Copy</button></div>
+          </div>
+          
+          <div class="noted-item">
+            <div class="noted-head">
+              <span class="score-chip" data-score="3">3</span>
+              <span class="badge-type-mini">Proof-of-Concept</span>
+            </div>
+            <div class="noted-title">Machine-Learning-Assisted Metabolomic Profiling as a Rule-Out Strategy for Indeterminate Thyroid Nodules: A Proof-of-Concept Study</div>
+            <p class="noted-summary">Proof-of-concept study applying miniaturized mass spectrometry (MiniMaP) with machine learning to FNA washout fluid from indeterminate thyroid nodules (Bethesda III–V). Preliminary results suggest metabolomic profiling could serve as a rule-out test to avoid unnecessary thyroidectomy in benign nodules — an important unmet need given 50% benign rate in indeterminate FNA. Too early for clinical implementation but signals a potential path beyond current molecular diagnostics.</p>
+            <div class="noted-source">Thyroid · PMID 43115081 · <button class="copy-pmid noted-copy" data-pmid="43115081" type="button">📋 Copy</button></div>
+          </div>
+          
+          <div class="noted-item">
+            <div class="noted-head">
+              <span class="score-chip" data-score="3">3</span>
+              <span class="badge-type-mini">Meta-Analysis</span>
+            </div>
+            <div class="noted-title">Efficacy of AI in the diagnosis of oral squamous cell carcinoma from clinical images: A systematic review and meta-analysis</div>
+            <p class="noted-summary">Meta-analysis of AI diagnostic performance for OSCC from clinical images (from Tan Tock Seng Hospital/Singapore). Reports high pooled sensitivity and specificity for AI-based detection from photographs, though image quality and dataset heterogeneity limit clinical readiness. Useful background for departments evaluating AI-assisted oral cancer screening tools.</p>
+            <div class="noted-source">Annals of the Academy of Medicine, Singapore · PMID 43116850 · <button class="copy-pmid noted-copy" data-pmid="43116850" type="button">📋 Copy</button></div>
+          </div>
+          
+          <div class="noted-item">
+            <div class="noted-head">
+              <span class="score-chip" data-score="3">3</span>
+              <span class="badge-type-mini">Prospective Cohort</span><span class="badge-type-mini">n=36 (18 CI/18 NH)</span>
+            </div>
+            <div class="noted-title">Divergent Responses to Frequency-Specific Percussive Enhancement of Music in Cochlear Implant and Normal-Hearing Listeners</div>
+            <p class="noted-summary">Prospective comparative cohort (18 CI users vs. 18 normal-hearing controls) from UCSF&#39;s Jiam NT. CI users rated mid-frequency (500–4000 Hz) percussive augmentation more favorably than normal-hearing listeners — a crossover interaction effect. Authors caution that strong collinearity with age prevents attribution to CI status alone. Establishes the 500–4000 Hz band as a priority target for CI music signal processing studies and counseling about music enjoyment strategies.</p>
+            <div class="noted-source">Otology &amp; Neurotology · PMID 43138647 · <button class="copy-pmid noted-copy" data-pmid="43138647" type="button">📋 Copy</button></div>
+          </div>
+          
+          <div class="noted-item">
+            <div class="noted-head">
+              <span class="score-chip" data-score="3">3</span>
+              <span class="badge-type-mini">RCT</span><span class="badge-type-mini">n=80</span>
+            </div>
+            <div class="noted-title">Ultrasound-guided superior laryngeal nerve block reduces the cardiovascular response during bronchoscopy in awake patients: a randomised controlled trial</div>
+            <p class="noted-summary">RCT (n=80) demonstrating that ultrasound-guided superior laryngeal nerve block significantly attenuates cardiovascular stress response (heart rate and blood pressure rise) during awake bronchoscopy compared with topical anesthesia alone. While primarily a pulmonology procedure, the technique is directly relevant to laryngologists performing awake procedures and may reduce peri-procedural risk in patients with cardiovascular comorbidities.</p>
+            <div class="noted-source">BMC Pulmonary Medicine · PMID 43133368 · <button class="copy-pmid noted-copy" data-pmid="43133368" type="button">📋 Copy</button></div>
+          </div>
+          
+          <div class="noted-item">
+            <div class="noted-head">
+              <span class="score-chip" data-score="3">3</span>
+              <span class="badge-type-mini">RCT</span><span class="badge-type-mini">n=300</span><span class="badge-type-mini">Multicenter</span>
+            </div>
+            <div class="noted-title">Longitudinal Resource Utilisation in Paediatric Otitis Media: 12-Month Results From a Pragmatic Trial</div>
+            <p class="noted-summary">12-month results from a multicenter pragmatic cluster-RCT (5 US sites, n=300) comparing conventional otoscopy vs. optical coherence tomography (OCT) otoscopy for pediatric OM diagnosis. OCT-guided diagnosis was associated with changes in resource utilization patterns. While OCT otoscopes are not yet widely deployed, this trial provides real-world data for evaluating diagnostic technology adoption in otitis media management.</p>
+            <div class="noted-source">Journal of Evaluation in Clinical Practice · PMID 43116509 · <button class="copy-pmid noted-copy" data-pmid="43116509" type="button">📋 Copy</button></div>
+          </div>
+          
+        </div>
+        <footer class="report-footer">
+          <span>Run · 2026-12-07 · 05:11 ET</span>
+          <div style="display:flex;gap:1.5rem;">
+            <span style="display:flex;align-items:center;gap:0.5rem;"><span style="width:8px;height:8px;background:var(--forest);border-radius:50%;display:inline-block;"></span> Sonnet 4.6</span>
+            <span style="display:flex;align-items:center;gap:0.5rem;"><span style="width:8px;height:8px;background:var(--forest-soft);border-radius:50%;display:inline-block;"></span> Source: PubMed</span>
+          </div>
+        </footer>
+      </section>
+    </div>
+  </div>
+</main>
+<script type="application/json" id="digest-data">
+[
+  {
+    "pmid": "43111127",
+    "score": 5,
+    "study_type": "Systematic Review & Meta-Analysis",
+    "novel_technique": false,
+    "title": "Positive resection margins in oral cavity squamous cell carcinomas: a systematic review and meta-analysis of margin status over 4 and a half decades (1980 to 2025)",
+    "journal": "Oral Oncology",
+    "senior_author": "Urken ML",
+    "senior_affiliation": "THANC Foundation / Department of Otolaryngology-Head and Neck Surgery, Mount Sinai",
+    "rationale": "Meta-analysis of 236 studies and 563,664 patients in Oral Oncology, with senior author Urken ML (prominent H&N surgical oncologist at Mount Sinai/THANC). Pooled PM rate 13% \u2014 higher than many assume \u2014 with direct quality-improvement and guideline implications.",
+    "summary_sections": [
+      {
+        "label": "BACKGROUND",
+        "text": "Margin status is the most important modifiable prognostic factor in oral cavity squamous cell carcinoma (OCSCC), yet no universally accepted definition of margin clearance exists. Prior reviews were limited in scope, and PM rate estimates vary widely (5\u201320%) in the literature, impeding cross-study comparison and quality benchmarking."
+      },
+      {
+        "label": "METHODS",
+        "text": "Systematic review and meta-analysis (PRISMA) of PubMed/MEDLINE, Embase, and Cochrane from inception through April 18, 2025. Included studies reporting margin rates in OCSCC. Pooled incidence calculated by inverse variance method. Subgroup analyses by margin definition, pT stage, sampling technique (intraoperative/specimen-driven), disease status (primary vs. recurrent), geography, and decade."
+      },
+      {
+        "label": "RESULTS",
+        "text": "236 studies comprising 563,664 patients were included. Pooled positive margin (PM) rate: 13% (95% CI 12\u201315%); pooled close margin (CM) rate: 28% (95% CI 24\u201331%). PM rates varied by definition: 11\u201323%. T3/T4 tumors had twice the PM risk vs. T1/T2 (RR 2.02). Recurrent-disease resections had significantly higher PM rates than primary resections (27% vs. 13%, p<0.0001), though only 2 studies reported recurrent disease data vs. 99 for primary."
+      },
+      {
+        "label": "LIMITATIONS",
+        "text": "Significant heterogeneity across studies for both PM (I\u00b2>80%) and CM rates. Very limited data on recurrent disease (n=2 studies). No standardized margin sampling protocol to compare across eras or institutions. Geographic and temporal heterogeneity in surgical practice."
+      },
+      {
+        "label": "CLINICAL TAKEAWAY",
+        "text": "One in eight OCSCC resections yields a positive margin \u2014 higher than commonly assumed \u2014 and over a quarter produce close margins, both outcomes known to worsen survival. The 11\u201323% range driven purely by definition differences underscores that surgeons using different thresholds cannot meaningfully compare their data. Institutions should audit their PM rate against this 13% benchmark and standardize a margin protocol. Advanced T stage should heighten intraoperative vigilance, and cases going back for recurrent disease warrant heightened expectation of incomplete resection."
+      }
+    ],
+    "tier": "must_read"
+  },
+  {
+    "pmid": "43108156",
+    "score": 5,
+    "study_type": "RCT",
+    "novel_technique": false,
+    "title": "A randomized trial of supported versus self-fitting over-the-counter hearing aids in older adults",
+    "journal": "Nature Communications",
+    "senior_author": "Xu L",
+    "senior_affiliation": "Shandong Provincial ENT Hospital, Shandong University, Jinan, China",
+    "rationale": "Three-arm pragmatic RCT (n=322) in Nature Communications addressing the most pressing question in hearing access: how much professional support do OTC hearing aid users need? Highly cost-effective ($167/QALY for physician support), with benefits persisting at 12 months. Directly applicable to US OTC hearing aid policy landscape.",
+    "summary_sections": [
+      {
+        "label": "BACKGROUND",
+        "text": "Over-the-counter (OTC) hearing aids \u2014 now commercially available in the US \u2014 may democratize hearing care access, but older adults vary widely in their ability to self-fit and manage devices without professional support. The optimal support model (self-fitting vs. professional guidance) has not been established in a randomized trial."
+      },
+      {
+        "label": "METHODS",
+        "text": "Multicenter, three-arm, pragmatic RCT at 10 community health centers in three Chinese cities. 322 adults aged \u226550 with untreated bilateral hearing loss randomized 1:1:1 to: (1) pure self-fitting, (2) primary care physician support, or (3) remote audiologist support. Outcome assessors and statisticians were masked. Primary outcome: Abbreviated Profile of Hearing Aid Benefit (APHAB) at 3 months; secondary outcomes included hearing-related QoL, speech recognition, device use, and cost-effectiveness (ICER/QALY) at 12 months."
+      },
+      {
+        "label": "RESULTS",
+        "text": "Both supported models outperformed self-fitting at 3 months: adjusted MD 12.20 (95% CI 7.18\u201317.22) for remote audiologist support and 9.71 (4.74\u201314.67) for physician support. Benefits in hearing-related QoL, satisfaction, speech recognition, and device use all favored supported models and persisted at 12 months. ICER: $167.16/QALY for physician support (highly cost-effective), $361.17/QALY for remote audiologist support. No serious adverse events attributable to the intervention. One self-fitting participant died of unrelated stroke."
+      },
+      {
+        "label": "LIMITATIONS",
+        "text": "Chinese community health center setting may limit direct generalizability to US adults (different hearing aid market, healthcare structure, cultural background). No sham-support arm to quantify non-specific effects of contact. 12-month durability data present but no longer-term follow-up. Sample excludes severe/profound HL."
+      },
+      {
+        "label": "CLINICAL TAKEAWAY",
+        "text": "Pure self-fitting is the least effective OTC hearing aid model for older adults; even brief primary care physician involvement is highly cost-effective ($167/QALY) and feasible without specialist training. As the US OTC hearing aid market matures, this trial supports a 'hybrid care' model: OTC device paired with structured primary care or teleaudiology support, rather than fully self-managed. Audiologists should develop scalable check-in protocols for OTC users, and health systems should consider reimbursement for brief supportive visits."
+      }
+    ],
+    "tier": "must_read"
+  },
+  {
+    "pmid": "43130022",
+    "score": 4,
+    "study_type": "Systematic Review",
+    "novel_technique": false,
+    "title": "Intraoperative Facial Nerve EMG Monitoring in Skull Base and Otologic Surgery: A Systematic Review",
+    "journal": "Otolaryngology \u2014 Head and Neck Surgery",
+    "senior_author": "Perez E",
+    "senior_affiliation": "Department of Otolaryngology-Head and Neck Surgery, Icahn School of Medicine at Mount Sinai, New York",
+    "rationale": "PROSPERO-registered systematic review in Otolaryngology-H&N Surgery (AAO-HNS flagship journal), from Icahn/Mount Sinai. Directly answers the most common intraoperative monitoring question in neurotology and skull base surgery \u2014 which EMG parameters actually predict outcomes \u2014 with a critical finding that otologic surgery data is nearly absent.",
+    "summary_sections": [
+      {
+        "label": "BACKGROUND",
+        "text": "Intraoperative facial nerve EMG monitoring is standard in skull base and acoustic neuroma surgery, but predictive parameter definitions (stimulation threshold, amplitude, train time) vary widely across institutions. No consensus on which parameters or cutoff values best predict postoperative House-Brackmann (HB) function. Standardization is needed to allow cross-institutional comparison."
+      },
+      {
+        "label": "METHODS",
+        "text": "PROSPERO-registered SR following PRISMA 2020. PubMed, Web of Science, Embase searched from inception through August 15, 2025. Inclusion: human clinical studies correlating intraoperative EMG with postoperative facial nerve outcomes in otologic or lateral skull base surgery. 40 studies included; 39 skull base, 1 otologic. HB scale was the primary outcome in most. Risk of bias assessed by QUADAS-2."
+      },
+      {
+        "label": "RESULTS",
+        "text": "Most commonly reported EMG parameters: stimulation threshold (t-TH, n=31 studies), triggered compound muscle action potential amplitude (t-Amp, n=16), free-run EMG train time (FR-TT, n=13), and amplitude ratio (t-Ratio, n=13). Stimulation threshold, free-run EMG train time, and A-train activity were most consistently associated with postoperative facial nerve outcomes. QUADAS-2 found predominantly low risk of bias, with unclear risk in the index test domain (9 studies) primarily due to lack of predefined cutoffs."
+      },
+      {
+        "label": "LIMITATIONS",
+        "text": "Only one included study assessed otologic (non-skull base) surgery \u2014 a critical gap. Heterogeneous cutoff definitions prevent meta-analysis. Level 3 evidence throughout. Unclear blinding of EMG interpreter to outcome in some studies."
+      },
+      {
+        "label": "CLINICAL TAKEAWAY",
+        "text": "Stimulation threshold remains the most validated single EMG predictor of postoperative facial nerve function in skull base surgery. No validated cutoff exists that applies across institutions. The near-complete absence of otologic surgery data (1 of 40 studies) is a critical knowledge gap: thresholds derived from acoustic neuroma literature may not apply to cholesteatoma, stapedectomy, or other otologic procedures. Neurotology programs should audit their own intraoperative monitoring protocols against this framework and prioritize standardized cutoff reporting."
+      }
+    ],
+    "tier": "must_read"
+  },
+  {
+    "pmid": "43127151",
+    "score": 4,
+    "study_type": "Systematic Review",
+    "novel_technique": false,
+    "title": "Impact of cardiometabolic and psychiatric comorbidities on hypoglossal nerve stimulation outcomes in obstructive sleep apnea: a systematic review",
+    "journal": "Sleep & Breathing",
+    "senior_author": "Gibber MJ",
+    "senior_affiliation": "Department of Otorhinolaryngology-Head and Neck Surgery, Montefiore Medical Center, Bronx, NY",
+    "rationale": "Systematic review addressing a clinically urgent question for sleep surgery practice: which comorbidities modify HNS outcomes. Senior author from Montefiore (prominent academic center). Practical finding that hypertension attenuates physiologic response and anxiety predicts poor adherence \u2014 directly actionable for patient selection and counseling.",
+    "summary_sections": [
+      {
+        "label": "BACKGROUND",
+        "text": "Hypoglossal nerve stimulation (HNS/HGNS) is an increasingly adopted surgical alternative for CPAP-intolerant OSA patients. Candidates frequently carry cardiometabolic and psychiatric burdens; however, it is unclear whether hypertension, type 2 diabetes (T2DM), or depression modifies treatment response or device adherence \u2014 information essential for pre-surgical counseling and patient selection."
+      },
+      {
+        "label": "METHODS",
+        "text": "Systematic review of PubMed, Embase, and Web of Science through September 24, 2026. 1,850 total results; 11 studies meeting predefined eligibility criteria included, encompassing 1,424 patients (mean age 60.4 years; 78.6% male). Baseline comorbidity burden: diabetes 14.4%, hypertension 46.1%, depression 37.8%. Primary outcomes: postoperative AHI improvement, device adherence, and patient-reported measures."
+      },
+      {
+        "label": "RESULTS",
+        "text": "Hypertension demonstrated the strongest association with outcome modification: pooled analysis showed higher postoperative AHI compared with non-hypertensive patients \u2014 a physiologically attenuated response. Diabetes status was not associated with poorer AHI response or adherence. Depression did not predict physiologic response or device usage. Anxiety and psychological distress were significantly associated with reduced device adherence."
+      },
+      {
+        "label": "LIMITATIONS",
+        "text": "All included studies were observational; no RCTs. Heterogeneous definitions of comorbidities and outcomes across studies. Only 11 qualifying studies for a relatively new procedure. Data on psychiatric nuance (anxiety vs. depression) were limited."
+      },
+      {
+        "label": "CLINICAL TAKEAWAY",
+        "text": "Hypertensive OSA patients may have attenuated AHI reduction after HNS \u2014 worth factoring into pre-operative expectations and outcome benchmarks. Patients with anxiety or psychological distress need proactive adherence support (structured follow-up, behavioral coaching) even if physiologic response is good. Diabetes and depression per se should not deter HNS candidacy. These findings should become part of the informed consent and pre-operative counseling framework for HNS candidates."
+      }
+    ],
+    "tier": "must_read"
+  },
+  {
+    "pmid": "43115079",
+    "score": 4,
+    "study_type": "Multicenter Retrospective Study",
+    "novel_technique": false,
+    "title": "Redifferentiation of Refractory Thyroid Cancer of Follicular Origin: National French Experience of the ENDOCAN-TUTHYREF Network",
+    "journal": "Thyroid",
+    "senior_author": "ENDOCAN-TUTHYREF Network",
+    "senior_affiliation": "National French Network (multicenter)",
+    "rationale": "Largest real-world national cohort evaluating redifferentiation therapy for RAI-refractory thyroid cancer, published in Thyroid (ATA flagship journal). Multicenter ENDOCAN-TUTHYREF network data from 132 patients provides benchmark efficacy and PFS data beyond prospective trials, directly relevant to H&N endocrine tumor boards.",
+    "summary_sections": [
+      {
+        "label": "BACKGROUND",
+        "text": "Radioiodine-refractory thyroid cancer (RAI-R TC) carries poor prognosis and limited systemic therapy options, all associated with substantial toxicity. Redifferentiation therapy \u2014 using targeted kinase inhibitors (especially MEK/BRAF inhibitors) to restore RAI uptake \u2014 has shown promise in prospective trials, but real-world efficacy data are limited."
+      },
+      {
+        "label": "METHODS",
+        "text": "VIEREDIFF: retrospective multicenter study from the ENDOCAN-TUTHYREF national network in France, including 132 patients with RAI-R TC of follicular origin treated 2014\u20132025 with targeted inhibitors followed by RAI therapy. Key endpoints: RAI uptake on post-therapy whole-body scan (WBS), radiological response (\u226530% shrinkage), and real-world progression-free survival (PFS). Cox regression for PFS predictors."
+      },
+      {
+        "label": "RESULTS",
+        "text": "132 patients analyzed (median age 63 years; 85% with BRAF-mutated tumors). Complete RAI uptake in all metastatic lesions was the strongest predictor of prolonged PFS. Larger metastatic lesions tended toward poorer outcomes. Efficacy in this real-world cohort appeared slightly lower than prospective trial benchmarks, though direct comparison is limited by selection differences. The strategy appeared to delay the need for long-term systemic kinase inhibitor therapy."
+      },
+      {
+        "label": "LIMITATIONS",
+        "text": "Retrospective multicenter design with inherent selection bias. Variability in targeted therapy protocols across sites. French national network population may not reflect US or Asian practice patterns. Missing data on some patient characteristics. No control arm."
+      },
+      {
+        "label": "CLINICAL TAKEAWAY",
+        "text": "For RAI-refractory thyroid cancer patients, complete RAI uptake across all metastatic lesions after redifferentiation is the strongest marker of durable benefit. Real-world effectiveness is modestly lower than prospective trial data suggest, which should calibrate expectations at tumor board discussions. The strategy remains a valid approach to defer systemic kinase inhibitor toxicity in selected patients. H&N endocrine tumor boards managing these patients should audit their redifferentiation candidacy criteria against this 132-patient cohort benchmark."
+      }
+    ],
+    "tier": "must_read"
+  },
+  {
+    "pmid": "43131053",
+    "score": 3,
+    "study_type": "Retrospective Cohort",
+    "novel_technique": false,
+    "title": "Safety and Complications After Hyaluronic Acid Laryngeal Injection Augmentation",
+    "journal": "JAMA Otolaryngology \u2014 Head & Neck Surgery",
+    "noted_summary": "Largest published safety dataset for hyaluronic acid (HA) vocal fold augmentation (n=874 patients, Cleveland Clinic Voice Center). Overall serious complication rate was low, with granuloma formation and inflammatory reactions characterizing the adverse event profile. HA augmentation appears safe in routine clinical practice, though inflammatory reactions may require additional intervention. Direct relevance to glottic insufficiency management.",
+    "tier": "noted"
+  },
+  {
+    "pmid": "43138636",
+    "score": 3,
+    "study_type": "Prospective Cohort",
+    "novel_technique": false,
+    "title": "Hyperbaric Oxygen as Third-Line Treatment for Sudden Sensorineural Hearing Loss After Failed Steroid Therapy",
+    "journal": "Otology & Neurotology",
+    "noted_summary": "Prospective cohort (n=54 ears, tertiary center) examining HBOT as strict third-line salvage for SSNHL after failure of both oral and intratympanic steroids. Using a dual absolute/proportional recovery framework, HBOT produced measurable audiometric benefit in a subgroup of steroid-nonresponders. Provides benchmark data for HBOT counseling in this specific treatment sequence, though sample size limits definitive conclusions on predictors of response.",
+    "tier": "noted"
+  },
+  {
+    "pmid": "43117334",
+    "score": 3,
+    "study_type": "Prospective Cohort",
+    "novel_technique": false,
+    "title": "Triglyceride-glucose index is associated with postoperative recurrence in chronic rhinosinusitis with nasal polyps",
+    "journal": "Rhinology",
+    "noted_summary": "Prospective cohort of 311 CRSwNP patients post-ESS (Jan 2023\u2013Dec 2024) finds the triglyceride-glucose (TyG) index \u2014 an insulin resistance proxy \u2014 independently predicts polyp recurrence, particularly in overweight/obese patients where eosinophil counts have limited predictive value. TyG may serve as a simple metabolic risk stratifier to guide surveillance intensity and patient counseling after sinus surgery.",
+    "tier": "noted"
+  },
+  {
+    "pmid": "43118572",
+    "score": 3,
+    "study_type": "Multicenter Retrospective Study",
+    "novel_technique": false,
+    "title": "Clinical characteristics and stratified management based on Chandler classification of orbital complications secondary to acute rhinosinusitis in children under 12 years old",
+    "journal": "American Journal of Otolaryngology",
+    "noted_summary": "Multicenter retrospective review of 41 pediatric patients (<12 years) with orbital complications of ARS, stratified by Chandler class. Describes distribution, management pathways, and imaging features. Provides a practical reference for Chandler-based decision-making in pediatric rhinogenic orbital complications, including which Chandler class reliably permits medical management vs. mandates surgical drainage.",
+    "tier": "noted"
+  },
+  {
+    "pmid": "43122621",
+    "score": 3,
+    "study_type": "Systematic Review",
+    "novel_technique": false,
+    "title": "Does material design and reprocessing impact biofilm formation on tracheostomy tubes?",
+    "journal": "The Journal of Laryngology and Otology",
+    "noted_summary": "Systematic review (16 studies) examining whether tracheostomy tube material (silicone vs. PVC vs. metal) and reprocessing protocol affect biofilm formation. Findings suggest PVC tubes harbor significantly more biofilm than silicone, and standard reprocessing does not reliably eliminate biofilm. Relevant to tracheostomy management protocols in long-term airway patients; supports preference for silicone in patients at high biofilm/infection risk.",
+    "tier": "noted"
+  },
+  {
+    "pmid": "43127346",
+    "score": 3,
+    "study_type": "Phase II Clinical Trial",
+    "novel_technique": false,
+    "title": "Tislelizumab plus gemcitabine-cisplatin induction chemotherapy followed by concurrent chemoradiotherapy for high-risk locally advanced nasopharyngeal carcinoma in a non-endemic region of China",
+    "journal": "BMC Cancer",
+    "noted_summary": "Single-center pilot Phase II study (n=21) of PD-1 inhibitor tislelizumab added to gemcitabine-cisplatin induction chemotherapy before concurrent chemoradiation for high-risk locally advanced NPC. Reports promising early antitumor activity and acceptable safety in a non-endemic population; sample too small for definitive conclusions but supports further Phase II/III development of this combination in Western NPC settings.",
+    "tier": "noted"
+  },
+  {
+    "pmid": "43138137",
+    "score": 3,
+    "study_type": "RCT",
+    "novel_technique": false,
+    "title": "Voice and Swallowing in Professional Voice Users: The Effect of Therapy Methods",
+    "journal": "Folia Phoniatrica et Logopaedica",
+    "noted_summary": "Three-arm RCT (n=27 professional voice users) comparing vocal hygiene (VH) alone vs. VH + vocal function exercises vs. VH + TENS. All groups improved; VH+TENS showed superior swallowing outcomes while VH+VFRE led voice-specific gains. The small sample and multiple comparisons limit generalizability, but the data are relevant for laryngologists managing professional voice users seeking non-surgical symptom relief.",
+    "tier": "noted"
+  },
+  {
+    "pmid": "43115081",
+    "score": 3,
+    "study_type": "Proof-of-Concept Multicenter Study",
+    "novel_technique": false,
+    "title": "Machine-Learning-Assisted Metabolomic Profiling as a Rule-Out Strategy for Indeterminate Thyroid Nodules: A Proof-of-Concept Study",
+    "journal": "Thyroid",
+    "noted_summary": "Proof-of-concept study applying miniaturized mass spectrometry (MiniMaP) with machine learning to FNA washout fluid from indeterminate thyroid nodules (Bethesda III\u2013V). Preliminary results suggest metabolomic profiling could serve as a rule-out test to avoid unnecessary thyroidectomy in benign nodules \u2014 an important unmet need given 50% benign rate in indeterminate FNA. Too early for clinical implementation but signals a potential path beyond current molecular diagnostics.",
+    "tier": "noted"
+  },
+  {
+    "pmid": "43116850",
+    "score": 3,
+    "study_type": "Systematic Review & Meta-Analysis",
+    "novel_technique": false,
+    "title": "Efficacy of AI in the diagnosis of oral squamous cell carcinoma from clinical images: A systematic review and meta-analysis",
+    "journal": "Annals of the Academy of Medicine, Singapore",
+    "noted_summary": "Meta-analysis of AI diagnostic performance for OSCC from clinical images (from Tan Tock Seng Hospital/Singapore). Reports high pooled sensitivity and specificity for AI-based detection from photographs, though image quality and dataset heterogeneity limit clinical readiness. Useful background for departments evaluating AI-assisted oral cancer screening tools.",
+    "tier": "noted"
+  },
+  {
+    "pmid": "43138647",
+    "score": 3,
+    "study_type": "Prospective Cohort",
+    "novel_technique": false,
+    "title": "Divergent Responses to Frequency-Specific Percussive Enhancement of Music in Cochlear Implant and Normal-Hearing Listeners",
+    "journal": "Otology & Neurotology",
+    "noted_summary": "Prospective comparative cohort (18 CI users vs. 18 normal-hearing controls) from UCSF's Jiam NT. CI users rated mid-frequency (500\u20134000 Hz) percussive augmentation more favorably than normal-hearing listeners \u2014 a crossover interaction effect. Authors caution that strong collinearity with age prevents attribution to CI status alone. Establishes the 500\u20134000 Hz band as a priority target for CI music signal processing studies and counseling about music enjoyment strategies.",
+    "tier": "noted"
+  },
+  {
+    "pmid": "43133368",
+    "score": 3,
+    "study_type": "RCT",
+    "novel_technique": false,
+    "title": "Ultrasound-guided superior laryngeal nerve block reduces the cardiovascular response during bronchoscopy in awake patients: a randomised controlled trial",
+    "journal": "BMC Pulmonary Medicine",
+    "noted_summary": "RCT (n=80) demonstrating that ultrasound-guided superior laryngeal nerve block significantly attenuates cardiovascular stress response (heart rate and blood pressure rise) during awake bronchoscopy compared with topical anesthesia alone. While primarily a pulmonology procedure, the technique is directly relevant to laryngologists performing awake procedures and may reduce peri-procedural risk in patients with cardiovascular comorbidities.",
+    "tier": "noted"
+  },
+  {
+    "pmid": "43116509",
+    "score": 3,
+    "study_type": "RCT",
+    "novel_technique": false,
+    "title": "Longitudinal Resource Utilisation in Paediatric Otitis Media: 12-Month Results From a Pragmatic Trial",
+    "journal": "Journal of Evaluation in Clinical Practice",
+    "noted_summary": "12-month results from a multicenter pragmatic cluster-RCT (5 US sites, n=300) comparing conventional otoscopy vs. optical coherence tomography (OCT) otoscopy for pediatric OM diagnosis. OCT-guided diagnosis was associated with changes in resource utilization patterns. While OCT otoscopes are not yet widely deployed, this trial provides real-world data for evaluating diagnostic technology adoption in otitis media management.",
+    "tier": "noted"
+  }
+]
+</script>
+<script>
+(function() {
+  document.querySelectorAll('.copy-pmid').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var pmid = btn.getAttribute('data-pmid');
+      navigator.clipboard.writeText(pmid).then(function() {
+        var original = btn.textContent;
+        btn.textContent = '✓ Copied!';
+        setTimeout(function() { btn.textContent = original; }, 1500);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
