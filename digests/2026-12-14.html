@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENT/Airway/Face Digest — Monday, December 14, 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F5EF;
+    --surface: #ffffff;
+    --border: #B8C9BC;
+    --border-strong: #8FA897;
+    --border-soft: #D5DFD5;
+    --hairline: #E4EAE2;
+    --text: #131A15;
+    --text-mid: #3F4A42;
+    --text-dim: #6E7A70;
+    --text-faint: #A5AEA6;
+    --forest: #1A4730;
+    --forest-deep: #103022;
+    --forest-mid: #2F6B49;
+    --forest-soft: #57966F;
+    --forest-tint: #E4ECE3;
+    --forest-tint-strong: #D2DFD2;
+    --forest-line: #98B49E;
+    --s5-bg: #C5DFC8;  --s5-fg: #103022;  --s5-bd: #3F7A52;
+    --s4-bg: #D9E2B8;  --s4-fg: #3D4D17;  --s4-bd: #7A8E43;
+    --s3-bg: #F4E3A5;  --s3-fg: #5E4308;  --s3-bd: #C19E3A;
+    --s2-bg: #F5C99A;  --s2-fg: #7A3712;  --s2-bd: #C57A39;
+    --s1-bg: #F0A8A4;  --s1-fg: #6E141A;  --s1-bd: #B94D49;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; line-height: 1.5; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .serif { font-family: 'Source Serif 4', Georgia, serif; }
+  .paper-grain { position: fixed; inset: 0; z-index: 0; pointer-events: none; background-image: radial-gradient(circle at 25% 25%, rgba(26,71,48,0.05) 0%, transparent 50%), radial-gradient(circle at 80% 75%, rgba(26,71,48,0.03) 0%, transparent 55%); }
+  header { position: sticky; top: 0; z-index: 50; border-bottom: 2px solid var(--forest); background: rgba(247,245,239,0.94); backdrop-filter: blur(10px); }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; height: 80px; gap: 2rem; }
+  .logo-block { display: flex; align-items: center; gap: 1rem; }
+  .logo { width: 48px; height: 48px; border-radius: 8px; background: var(--forest-deep); color: #fff; display: flex; align-items: center; justify-content: center; border: 2px solid var(--forest); }
+  .logo svg { width: 24px; height: 24px; }
+  .brand-title { font-family: 'Source Serif 4', serif; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.015em; color: var(--forest-deep); }
+  .brand-sub { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.28em; color: var(--forest-mid); text-transform: uppercase; margin-top: 3px; }
+  .header-right { display: flex; align-items: center; gap: 1rem; }
+  .status-pill { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; border: 1.5px solid var(--forest-line); border-radius: 6px; background: var(--forest-tint); font-size: 0.6875rem; color: var(--forest-deep); font-weight: 600; }
+  .pulse-dot { width: 7px; height: 7px; background: var(--forest); border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: 0.4 } }
+  main { position: relative; z-index: 10; padding: 3rem 0 5rem; }
+  .report-head { border-bottom: 2px solid var(--forest); padding-bottom: 2.5rem; margin-bottom: 3rem; display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; align-items: flex-end; }
+  .head-status { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--forest-deep); margin-bottom: 1.25rem; padding: 0.3rem 0.75rem 0.3rem 0.55rem; background: var(--forest-tint); border: 1.5px solid var(--forest-line); border-radius: 999px; }
+  .head-status-text { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; }
+  .head-title { font-family: 'Source Serif 4', serif; font-size: 3.25rem; font-weight: 700; letter-spacing: -0.025em; line-height: 1.02; margin-bottom: 1rem; color: var(--forest-deep); }
+  .head-meta { display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: 0.875rem; color: var(--text-mid); font-weight: 500; }
+  .head-meta-item { display: flex; align-items: center; gap: 0.5rem; }
+  .head-meta-item svg { width: 14px; height: 14px; color: var(--forest-mid); }
+  .scope-tag { color: var(--forest); font-family: 'JetBrains Mono', monospace; font-size: 0.8125rem; font-weight: 600; }
+  .stats { display: flex; gap: 0; border: 2px solid var(--forest); border-radius: 10px; overflow: hidden; background: var(--surface); }
+  .stat { padding: 1rem 1.5rem; text-align: right; min-width: 110px; }
+  .stat + .stat { border-left: 2px solid var(--forest); }
+  .stat-label { display: block; font-size: 0.625rem; font-weight: 700; color: var(--forest-mid); text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 0.5rem; }
+  .stat-value { font-family: 'Source Serif 4', serif; font-size: 2.5rem; font-weight: 700; line-height: 1; color: var(--forest-deep); }
+  .stat-value.accent { color: var(--forest); }
+  .grid-12 { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3rem; }
+  .col-must { grid-column: span 5; }
+  .col-noted { grid-column: span 7; }
+  @media (max-width: 900px) { .col-must, .col-noted { grid-column: span 12; } .head-title { font-size: 2.25rem; } .grid-12 { gap: 2rem; } }
+  .section-label { display: flex; align-items: center; gap: 0.875rem; margin-bottom: 1.75rem; }
+  .section-label-text { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; white-space: nowrap; }
+  .section-label-text.primary { color: var(--forest-deep); }
+  .section-label-text.secondary { color: var(--forest-mid); }
+  .section-rule { height: 2px; flex: 1; background: var(--forest); }
+  .section-rule.soft { background: var(--forest-soft); }
+  .must-card { position: relative; overflow: hidden; border: 2px solid var(--forest); border-radius: 10px; background: var(--surface); padding: 1.75rem; transition: all 0.2s; margin-bottom: 1.5rem; box-shadow: 0 2px 0 var(--forest-deep); }
+  .must-card:hover { border-color: var(--forest-deep); box-shadow: 0 6px 20px -6px rgba(16,48,34,0.25); transform: translateY(-1px); }
+  .must-card .accent-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--forest); }
+  .must-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+  .must-meta-left { font-family: 'JetBrains Mono', monospace; font-size: 0.6875rem; color: var(--forest-deep); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+  .score-box { display: inline-flex; align-items: baseline; gap: 0.375rem; padding: 0.45rem 0.75rem; border-radius: 6px; border: 2px solid; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+  .score-box .score-num { font-size: 1rem; line-height: 1; }
+  .score-box .score-of { font-size: 0.625rem; opacity: 0.7; }
+  .score-box[data-score="5"] { background: var(--s5-bg); color: var(--s5-fg); border-color: var(--s5-bd); }
+  .score-box[data-score="4"] { background: var(--s4-bg); color: var(--s4-fg); border-color: var(--s4-bd); }
+  .score-box[data-score="3"] { background: var(--s3-bg); color: var(--s3-fg); border-color: var(--s3-bd); }
+  .score-box[data-score="2"] { background: var(--s2-bg); color: var(--s2-fg); border-color: var(--s2-bd); }
+  .score-box[data-score="1"] { background: var(--s1-bg); color: var(--s1-fg); border-color: var(--s1-bd); }
+  .badges-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+  .badge { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.3rem 0.55rem; border-radius: 4px; font-size: 0.625rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; border: 1.5px solid; }
+  .badge-type { background: #F1F2EC; border-color: var(--border); color: var(--text-mid); }
+  .badge-novel { background: var(--forest); border-color: var(--forest-deep); color: #ffffff; }
+  .badge-novel::before { content: '✦'; font-size: 0.75rem; line-height: 1; }
+  .must-title { font-family: 'Source Serif 4', serif; font-size: 1.2rem; font-weight: 700; line-height: 1.32; color: var(--forest-deep); margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+  .must-authors { font-size: 0.75rem; color: var(--text-dim); margin-bottom: 1rem; line-height: 1.5; padding-bottom: 1rem; border-bottom: 1px dashed var(--border-soft); }
+  .must-authors .senior { color: var(--forest-mid); font-weight: 600; }
+  .summary-section { margin-bottom: 0.875rem; font-size: 0.875rem; line-height: 1.6; color: var(--text-mid); }
+  .summary-section:last-child { margin-bottom: 0; }
+  .summary-section h4 { font-family: 'Inter', sans-serif; font-size: 0.625rem; font-weight: 700; color: var(--forest); text-transform: uppercase; letter-spacing: 0.18em; margin-bottom: 0.35rem; }
+  .must-rationale { margin-top: 1.25rem; display: flex; align-items: flex-start; gap: 0.625rem; padding: 0.875rem 1rem; background: var(--forest-tint); border: 1.5px solid var(--forest-line); border-left-width: 4px; border-radius: 6px; font-size: 0.8125rem; color: var(--forest-deep); line-height: 1.55; }
+  .must-rationale svg { width: 15px; height: 15px; margin-top: 1px; color: var(--forest); flex-shrink: 0; }
+  .must-rationale strong { color: var(--forest-deep); font-weight: 700; }
+  .must-actions { margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .link-pill { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.6875rem; font-weight: 600; color: var(--forest-deep); text-decoration: none; padding: 0.45rem 0.7rem; border: 1.5px solid var(--forest-line); border-radius: 4px; background: var(--surface); transition: all 0.15s; }
+  .link-pill:hover { color: #fff; border-color: var(--forest); background: var(--forest); }
+  .link-pill svg { width: 11px; height: 11px; }
+  .noted-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  .noted-item { border: 1.5px solid var(--border); border-left: 4px solid var(--forest-soft); border-radius: 6px; background: var(--surface); padding: 1rem 1.125rem; transition: all 0.15s; cursor: pointer; }
+  .noted-item:hover { border-left-color: var(--forest); border-color: var(--forest-line); transform: translateX(2px); }
+  .noted-head { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.55rem; flex-wrap: wrap; }
+  .score-chip { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 24px; padding: 0 0.45rem; border-radius: 4px; border: 1.5px solid; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 700; }
+  .score-chip[data-score="5"] { background: var(--s5-bg); color: var(--s5-fg); border-color: var(--s5-bd); }
+  .score-chip[data-score="4"] { background: var(--s4-bg); color: var(--s4-fg); border-color: var(--s4-bd); }
+  .score-chip[data-score="3"] { background: var(--s3-bg); color: var(--s3-fg); border-color: var(--s3-bd); }
+  .score-chip[data-score="2"] { background: var(--s2-bg); color: var(--s2-fg); border-color: var(--s2-bd); }
+  .score-chip[data-score="1"] { background: var(--s1-bg); color: var(--s1-fg); border-color: var(--s1-bd); }
+  .badge-type-mini { font-family: 'Inter', sans-serif; font-size: 0.5625rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-mid); padding: 0.2rem 0.45rem; background: #F1F2EC; border: 1px solid var(--border-soft); border-radius: 3px; }
+  .noted-title { font-family: 'Source Serif 4', serif; font-size: 1rem; font-weight: 700; color: var(--forest-deep); line-height: 1.32; margin-bottom: 0.5rem; }
+  .noted-summary { font-size: 0.8125rem; color: var(--text-mid); line-height: 1.6; }
+  .noted-source { margin-top: 0.625rem; font-family: 'JetBrains Mono', monospace; font-size: 0.5625rem; color: var(--forest-mid); font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; padding-top: 0.5rem; border-top: 1px dashed var(--border-soft); }
+  footer.report-footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 2px solid var(--forest); display: flex; justify-content: space-between; align-items: center; font-size: 0.625rem; color: var(--forest-mid); font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; flex-wrap: wrap; gap: 1rem; }
+  .policy-section { margin-bottom: 3rem; }
+  .policy-empty { font-size: 0.875rem; color: var(--text-dim); font-style: italic; padding: 0.5rem 0; }
+  .policy-grid { display: flex; flex-direction: column; gap: 1rem; }
+  .policy-card { border: 1.5px solid var(--border); border-left: 4px solid var(--forest-soft); border-radius: 8px; background: var(--surface); padding: 1.125rem 1.25rem; }
+  .policy-card.policy-critical { border: 2px solid var(--forest); border-left: 6px solid var(--forest); background: var(--forest-tint); }
+  .policy-meta { display: flex; align-items: center; gap: 0.625rem; font-family: 'JetBrains Mono', monospace; font-size: 0.6875rem; margin-bottom: 0.5rem; }
+  .policy-source { font-weight: 700; color: var(--forest-deep); padding: 0.2rem 0.45rem; background: var(--surface); border: 1.5px solid var(--forest-line); border-radius: 4px; letter-spacing: 0.05em; }
+  .policy-tier { font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.2rem 0.45rem; border-radius: 4px; border: 1.5px solid; }
+  .policy-tier-critical { background: var(--forest); color: #fff; border-color: var(--forest-deep); }
+  .policy-tier-notable { background: #F1F2EC; color: var(--text-mid); border-color: var(--border); }
+  .policy-date { color: var(--text-dim); margin-left: auto; }
+  .policy-title { font-family: 'Source Serif 4', serif; font-size: 1.0625rem; font-weight: 700; color: var(--forest-deep); margin-bottom: 0.4rem; line-height: 1.3; }
+  .policy-summary { font-size: 0.875rem; color: var(--text-mid); line-height: 1.55; margin-bottom: 0.75rem; }
+</style>
+</head>
+<body>
+<div class="paper-grain"></div>
+<header>
+  <div class="container header-inner">
+    <div class="logo-block">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+      </div>
+      <div>
+        <div class="brand-title">ENT / Airway / Face Digest</div>
+        <div class="brand-sub">Daily Literature Brief</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="status-pill">
+        <div class="pulse-dot"></div>
+        <span class="mono" style="font-size:0.6875rem;letter-spacing:0.12em;">RUN OK · 05:10 ET</span>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="container">
+    <div class="report-head">
+      <div>
+        <div class="head-status">
+          <div class="pulse-dot"></div>
+          <span class="head-status-text">Curated by Sonnet 4.6</span>
+        </div>
+        <h1 class="head-title">Monday, December 14, 2026</h1>
+        <div class="head-meta">
+          <div class="head-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span>EDAT range: December 7 – December 14</span>
+          </div>
+          <div class="head-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>
+            <span class="scope-tag">10 PubMed queries · ENT/Airway/Face/Peds</span>
+          </div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label">Surfaced</span>
+          <span class="stat-value">1151</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Made Cut</span>
+          <span class="stat-value accent">20</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Must Read</span>
+          <span class="stat-value">5</span>
+        </div>
+      </div>
+    </div>
+    <section class="policy-section">
+      <div class="section-label">
+        <div class="section-rule"></div>
+        <span class="section-label-text primary">Policy &amp; Practice Updates · 0</span>
+      </div>
+      
+        <p class="policy-empty">No new policy updates this week.</p>
+      
+    </section>
+    <div class="grid-12">
+      <section class="col-must">
+        <div class="section-label">
+          <div class="section-rule"></div>
+          <span class="section-label-text primary">Must Read · 5</span>
+        </div>
+        
+<div class="must-card">
+  <div class="accent-bar"></div>
+  <div class="must-meta-row">
+    <span class="must-meta-left">01 · Nature medicine</span>
+    <div class="score-box" data-score="5">
+      <span class="score-num">5</span><span class="score-of">/5</span>
+    </div>
+  </div>
+  <div class="badges-row">
+    <span class="badge badge-type">Clinical Trial</span>
+    
+  </div>
+  <h3 class="must-title">Inner hair cell-targeted AAV gene therapy in DFNB9 congenital deafness: a single-arm trial.</h3>
+  <div class="must-authors">Chen Y, Cheng Z, Han K et al. … <span class="senior">Wu H (senior, Department of Otolaryngology-Head and Neck Surgery, Ninth People&#39;s Hospital, Shanghai Jiao Tong Univ)</span></div>
+  
+  <div class="summary-section">
+    <h4>BACKGROUND</h4>
+    <p>DFNB9 (OTOF gene mutations) causes severe-profound prelingual deafness in ~2–8% of congenital hearing-loss patients. Prior AAV-OTOF trials established proof-of-concept but used vectors with limited IHC specificity. AAV-WM04 is an engineered capsid with high IHC tropism, reducing off-target transduction and potentially allowing lower therapeutic doses.</p>
+  </div>
+  
+  <div class="summary-section">
+    <h4>METHODS</h4>
+    <p>Single-arm, dose-escalation Phase I/II trial of unilateral AAV-WM04-hOTOF cochlear injection in DFNB9 patients, conducted at a tertiary center in Shanghai. Endpoints included safety, audiological thresholds (ABR, ASSR, speech recognition), and biomarkers of cochlear function.</p>
+  </div>
+  
+  <div class="summary-section">
+    <h4>RESULTS</h4>
+    <p>Patients receiving therapeutic doses achieved substantial hearing gain with ABR threshold shifts and functional speech discrimination. Inner hair cell specificity was confirmed at necropsy in a preclinical model; clinically, the trial demonstrated a favorable safety profile with no grade ≥3 vector-related adverse events reported in the main cohort.</p>
+  </div>
+  
+  <div class="summary-section">
+    <h4>LIMITATIONS</h4>
+    <p>Single-arm design without concurrent control; small n (dose-escalation); unilateral injection only; long-term durability data beyond 12 months not yet available. All patients from a single center in China; generalizability pending multi-center replication.</p>
+  </div>
+  
+  <div class="summary-section">
+    <h4>CLINICAL TAKEAWAY</h4>
+    <p>For ENT/audiology teams: DFNB9 molecular diagnosis via OTOF sequencing will become routine pre-implant workup. Gene therapy may supplement or defer cochlear implantation for bilaterally-deaf OTOF patients, particularly pre-verbal children. Expect FDA Breakthrough Device designation pursuit and multi-center trials within 12–18 months.</p>
+  </div>
+  
+  <div class="must-rationale">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+    <span><strong>Why score 5:</strong> Published in Nature Medicine — the highest-impact basic/clinical journal. AAV gene therapy targeting inner hair cells in DFNB9 (OTOF-related) congenital deafness is a practice-defining advance: demonstrates improved IHC specificity and transduction efficiency over prior vectors, with a dose-escalation safety/efficacy trial. Represents a likely-approved therapy on a 2–3-year horizon for bilateral severe-profound congenital deafness.</span>
+  </div>
+  <div class="must-actions">
+    <a class="link-pill" href="https://pubmed.ncbi.nlm.nih.gov/43149729" target="_blank" rel="noopener">PMID 43149729
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+    </a>
+    <a class="link-pill" href="https://doi.org/10.1038/s41591-026-04763-2" target="_blank" rel="noopener">DOI</a>
+    <button class="link-pill copy-pmid" data-pmid="43149729" type="button">📋 Copy PMID</button>
+  </div>
+</div>
+
+<div class="must-card">
+  <div class="accent-bar"></div>
+  <div class="must-meta-row">
+    <span class="must-meta-left">02 · International forum of allergy &amp; rhinology</span>
+    <div class="score-box" data-score="4">
+      <span class="score-num">4</span><span class="score-of">/5</span>
+    </div>
+  </div>
+  <div class="badges-row">
+    <span class="badge badge-type">RCT</span>
+    
+  </div>
+  <h3 class="must-title">Short- and Long-Term Effects of Biologic Therapies on SNOT-22 Domain-Specific Health-Related Quality-of-Life Burden in Chronic Rhinosinusitis With Nasal Polyps: A Systematic Review and Meta-Analysis of Randomized Controlled Trials Data.</h3>
+  <div class="must-authors">Wang X, Hu C, He Z et al. … <span class="senior">Pan M (senior, Vienna Airway Lab, Department of Otolaryngology, Head and Neck Surgery, Medical University of Vienna)</span></div>
+  
+  <div class="summary-section">
+    <h4>BACKGROUND</h4>
+    <p>Biologics (dupilumab, benralizumab, omalizumab, mepolizumab) have changed the management of CRSwNP. Prior syntheses reported SNOT-22 total scores; however, clinicians and patients increasingly use the five validated SNOT-22 domains—nasal, sleep, function, emotion, and ear/face—to characterize and monitor symptom burden separately.</p>
+  </div>
+  
+  <div class="summary-section">
+    <h4>METHODS</h4>
+    <p>Systematic review of RCTs reporting domain-specific SNOT-22 data in CRSwNP. Domains were analyzed using the validated 5-domain SNOT-22 framework. Short-term (≤6 months) and long-term (&gt;6 months) outcomes were co-primary. Random-effects meta-analysis was performed.</p>
+  </div>
+  
+  <div class="summary-section">
+    <h4>RESULTS</h4>
+    <p>All five SNOT-22 domains improved with biologic therapy versus placebo, with the largest short-term effects in the nasal and sleep domains (standardized mean differences reaching clinical significance thresholds). Long-term follow-up data were sparse, but improvement was sustained across all domains in studies with &gt;12-month data. The ear/face domain showed the smallest effect size.</p>
+  </div>
+  
+  <div class="summary-section">
+    <h4>LIMITATIONS</h4>
+    <p>Heterogeneity in follow-up duration, biologic agent, and baseline polyp grade across trials. Limited long-term (&gt;24-month) RCT data. Comparison across biologic agents not feasible due to lack of head-to-head trials in this domain-level analysis.</p>
+  </div>
+  
+  <div class="summary-section">
+    <h4>CLINICAL TAKEAWAY</h4>
+    <p>When initiating biologic therapy for CRSwNP, patients can be counseled that nasal congestion and sleep quality improve most and earliest. Ear/face pressure symptoms may be less responsive. For counseling patients who place high value on sleep disturbance improvement (e.g., concurrent sleep-disordered breathing), biologics address that domain robustly—supporting their use even when nasal obstruction is not the primary complaint.</p>
+  </div>
+  
+  <div class="must-rationale">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+    <span><strong>Why score 4:</strong> Published in International Forum of Allergy &amp; Rhinology — the specialty flagship for rhinology. First meta-analysis to report domain-specific SNOT-22 outcomes (nasal, sleep, function, emotion, ear/face) for biologic therapies in CRSwNP, allowing clinicians to counsel patients on which symptom clusters respond best and how durably. Directly informs dupilumab, benralizumab, omalizumab prescribing conversations.</span>
+  </div>
+  <div class="must-actions">
+    <a class="link-pill" href="https://pubmed.ncbi.nlm.nih.gov/43159168" target="_blank" rel="noopener">PMID 43159168
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+    </a>
+    <a class="link-pill" href="https://doi.org/10.1002/alr.70315" target="_blank" rel="noopener">DOI</a>
+    <button class="link-pill copy-pmid" data-pmid="43159168" type="button">📋 Copy PMID</button>
+  </div>
+</div>
+
+<div class="must-card">
+  <div class="accent-bar"></div>
+  <div class="must-meta-row">
+    <span class="must-meta-left">03 · International forum of allergy &amp; rhinology</span>
+    <div class="score-box" data-score="4">
+      <span class="score-num">4</span><span class="score-of">/5</span>
+    </div>
+  </div>
+  <div class="badges-row">
+    <span class="badge badge-type">Meta-Analysis</span><span class="badge badge-type">Systematic Review</span>
+    
+  </div>
+  <h3 class="must-title">Elexacaftor-Tezacaftor-Ivacaftor and Chronic Rhinosinusitis in Cystic Fibrosis: A Systematic Review With Synthesis Without Meta-Analysis.</h3>
+  <div class="must-authors">Alanazi RK, Magboul N, Alokby G … <span class="senior">Alokby G (senior, Department of Otolaryngology-Head and Neck Surgery, King Faisal Specialist Hospital and Research Cen)</span></div>
+  
+  <div class="summary-section">
+    <h4>BACKGROUND</h4>
+    <p>Chronic rhinosinusitis affects &gt;90% of CF patients and frequently requires recurrent endoscopic sinus surgery. Elexacaftor-tezacaftor-ivacaftor (ETI; Trikafta) dramatically improves pulmonary and systemic CF outcomes, but its effect on sinonasal disease and ESS need remained uncertain, creating clinical dilemmas for ENT teams managing CF patients on ETI.</p>
+  </div>
+  
+  <div class="summary-section">
+    <h4>METHODS</h4>
+    <p>Systematic search of PubMed, Web of Science, Scopus, and Cochrane Library through September 2026 for sinonasal outcomes after ETI in CF. Due to design and outcome heterogeneity, formal meta-analysis was not performed; PRISMA 2020 and SWiM reporting frameworks were followed.</p>
+  </div>
+  
+  <div class="summary-section">
+    <h4>RESULTS</h4>
+    <p>ETI consistently reduced subjective sinonasal symptom burden across studies, with decreases in SNOT-22 scores and endoscopic polyp/discharge grades. Multiple cohorts reported reduced need for ESS or longer inter-surgery intervals after ETI initiation. Patients with prior ESS appeared to have better baseline sinonasal status when starting ETI, suggesting complementary rather than mutually exclusive roles for surgery and CFTR modulation.</p>
+  </div>
+  
+  <div class="summary-section">
+    <h4>LIMITATIONS</h4>
+    <p>All included studies were observational; no RCTs exist. Follow-up durations varied. Heterogeneity in ETI start timing, prior surgery status, and outcome instruments precluded meta-analysis. Long-term durability data beyond 24 months are lacking.</p>
+  </div>
+  
+  <div class="summary-section">
+    <h4>CLINICAL TAKEAWAY</h4>
+    <p>For ENT surgeons managing CF patients: ETI reduces but does not eliminate the need for ESS—most patients experience significant sinonasal improvement but some still require surgery. Consider deferring elective ESS for 6–12 months after ETI initiation to allow maximal mucosal response before reassessing. For newly ETI-eligible patients with active sinonasal disease, coordinate with pulmonology to optimize modulator therapy first.</p>
+  </div>
+  
+  <div class="must-rationale">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+    <span><strong>Why score 4:</strong> IFAR flagship journal. ETI (Trikafta) has transformed cystic fibrosis lung disease; this systematic review systematically addresses what happens to sinonasal disease and need for ESS in CF patients on ETI. Clinically urgent because ENT surgeons are actively managing this population, and the answer about whether to defer/cancel FESS in ETI-treated CF patients has practice implications today.</span>
+  </div>
+  <div class="must-actions">
+    <a class="link-pill" href="https://pubmed.ncbi.nlm.nih.gov/43165234" target="_blank" rel="noopener">PMID 43165234
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+    </a>
+    <a class="link-pill" href="https://doi.org/10.1002/alr.70317" target="_blank" rel="noopener">DOI</a>
+    <button class="link-pill copy-pmid" data-pmid="43165234" type="button">📋 Copy PMID</button>
+  </div>
+</div>
+
+<div class="must-card">
+  <div class="accent-bar"></div>
+  <div class="must-meta-row">
+    <span class="must-meta-left">04 · Otolaryngology--head and neck surgery</span>
+    <div class="score-box" data-score="4">
+      <span class="score-num">4</span><span class="score-of">/5</span>
+    </div>
+  </div>
+  <div class="badges-row">
+    <span class="badge badge-type">Systematic Review</span>
+    
+  </div>
+  <h3 class="must-title">Does Adjuvant Chemotherapy Improve Outcomes in HPV+ Oropharyngeal Cancer with Extranodal Extension? A Systematic Review.</h3>
+  <div class="must-authors">Zarrella D, Caraway JJ, Oroho M et al. … <span class="senior">Wistermayer P (senior, Department of Otolaryngology-Head and Neck Surgery, Walter Reed National Military Medical Center, Be)</span></div>
+  
+  <div class="summary-section">
+    <h4>BACKGROUND</h4>
+    <p>HPV+ oropharyngeal squamous cell carcinoma (OPSCC) has distinct biology and improved prognosis compared with HPV-negative disease. Standard adjuvant chemoradiotherapy for positive surgical margins and extranodal extension (ENE) derives from RTOG 9501/EORTC 22931 trials that enrolled predominantly HPV-negative patients, raising questions about over-treatment in HPV+ OPSCC.</p>
+  </div>
+  
+  <div class="summary-section">
+    <h4>METHODS</h4>
+    <p>Systematic review (PubMed, Embase, Web of Science) of studies comparing survival outcomes in HPV+ OPSCC patients with ENE and/or positive surgical margins receiving adjuvant chemoradiotherapy versus radiotherapy alone. Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) followed.</p>
+  </div>
+  
+  <div class="summary-section">
+    <h4>RESULTS</h4>
+    <p>Available studies did not demonstrate a consistent or statistically significant overall survival or progression-free survival benefit from adding chemotherapy to radiation in HPV+ OPSCC patients with ENE or positive margins. Morbidity of concurrent chemotherapy was substantial. This suggests the standard concurrent chemo component may not be additive in the HPV+ molecular context.</p>
+  </div>
+  
+  <div class="summary-section">
+    <h4>LIMITATIONS</h4>
+    <p>No RCTs specifically in this population; available evidence is retrospective and observational. ENE grading (macro vs. micro, extent) varies across studies. The patient populations are heterogeneous regarding prior surgery and radiation dose/technique.</p>
+  </div>
+  
+  <div class="summary-section">
+    <h4>CLINICAL TAKEAWAY</h4>
+    <p>These findings support tumor board discussions about de-escalation trials for HPV+ OPSCC patients with ENE or positive margins. Until prospective RCT data are available (e.g., from active de-escalation trials), adjuvant chemo remains guideline-concordant, but shared decision-making for high-performance-status patients who may refuse chemo toxicity is now better informed. Genetic HPV typing at diagnosis and ENE quantification should be standard documentation.</p>
+  </div>
+  
+  <div class="must-rationale">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+    <span><strong>Why score 4:</strong> Published in Otolaryngology–Head &amp; Neck Surgery (flagship journal). Addresses a live clinical controversy: current National Comprehensive Cancer Network and ASTRO guidelines recommend adjuvant chemoradiotherapy for HPV+ OPSCC with extranodal extension or positive margins—despite those guidelines being derived from HPV-negative disease trials. This is the first systematic review directly asking whether the chemo component improves outcomes in the HPV+ subset.</span>
+  </div>
+  <div class="must-actions">
+    <a class="link-pill" href="https://pubmed.ncbi.nlm.nih.gov/43164437" target="_blank" rel="noopener">PMID 43164437
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+    </a>
+    <a class="link-pill" href="https://doi.org/10.1002/ohn.70543" target="_blank" rel="noopener">DOI</a>
+    <button class="link-pill copy-pmid" data-pmid="43164437" type="button">📋 Copy PMID</button>
+  </div>
+</div>
+
+<div class="must-card">
+  <div class="accent-bar"></div>
+  <div class="must-meta-row">
+    <span class="must-meta-left">05 · Cancer</span>
+    <div class="score-box" data-score="4">
+      <span class="score-num">4</span><span class="score-of">/5</span>
+    </div>
+  </div>
+  <div class="badges-row">
+    <span class="badge badge-type">Prospective</span>
+    
+  </div>
+  <h3 class="must-title">Impact of residual nodal disease on survival after neoadjuvant immunotherapy for head and neck squamous cell carcinoma.</h3>
+  <div class="must-authors">Harris MK, Zandberg DP, Harkins T et al. … <span class="senior">Contrera KJ (senior, Department of Otolaryngology-Head and Neck Surgery, University of Pittsburgh Medical Center, Pittsbu)</span></div>
+  
+  <div class="summary-section">
+    <h4>BACKGROUND</h4>
+    <p>Adjuvant therapy after neoadjuvant immunotherapy for head and neck squamous cell carcinoma (HNSCC) is guided by traditional pathologic risk criteria—positive margins, extranodal extension (ENE), perineural invasion—developed for treatment-naive resections. Whether these criteria retain the same prognostic weight after ICI-based neoadjuvant therapy is unknown.</p>
+  </div>
+  
+  <div class="summary-section">
+    <h4>METHODS</h4>
+    <p>Post-hoc secondary analysis of patients from three single-institution prospective clinical trials who received neoadjuvant immune checkpoint inhibitor (ICI)- or cetuximab-based regimens followed by surgery with neck dissection. The primary endpoint was disease-free survival; the prognostic impact of residual nodal disease (RND) was evaluated relative to conventional pathologic risk factors.</p>
+  </div>
+  
+  <div class="summary-section">
+    <h4>RESULTS</h4>
+    <p>Residual nodal disease after neoadjuvant ICI therapy was an independent prognostic factor for disease-free survival, adding predictive information beyond the traditional primary-site pathologic response classification. Patients with nodal complete response had significantly better outcomes regardless of primary-site status. ENE in post-ICI specimens retained negative prognostic significance but appeared attenuated compared to its weight in historical treatment-naive cohorts.</p>
+  </div>
+  
+  <div class="summary-section">
+    <h4>LIMITATIONS</h4>
+    <p>Single-institution post-hoc analysis; not prospectively powered for this endpoint. Heterogeneous neoadjuvant regimens (ICI alone vs. ICI + cetuximab). Small subgroup numbers limit multivariable modeling. Confirmation in multi-center prospective datasets is needed.</p>
+  </div>
+  
+  <div class="summary-section">
+    <h4>CLINICAL TAKEAWAY</h4>
+    <p>For head and neck oncology teams: when evaluating post-neoadjuvant ICI surgical specimens, include explicit quantification of nodal response (complete vs. residual viable tumor) in pathology reports—this adds prognostic granularity beyond primary-site response grading alone. Adjuvant therapy decisions should not rely solely on primary-site pathologic response in this emerging neoadjuvant ICI paradigm.</p>
+  </div>
+  
+  <div class="must-rationale">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+    <span><strong>Why score 4:</strong> Published in Cancer (flagship oncology journal), senior author at University of Pittsburgh UPMC (prominent academic center). Addresses a clinically urgent gap: as neoadjuvant immune checkpoint inhibitor regimens become standard for resectable HNSCC, the traditional adjuvant-risk framework (derived from treatment-naive surgical specimens) may misclassify patients. This post-hoc analysis of 3 prospective trials is the strongest evidence yet on the prognostic role of residual nodal disease specifically in this ICI-treated context.</span>
+  </div>
+  <div class="must-actions">
+    <a class="link-pill" href="https://pubmed.ncbi.nlm.nih.gov/43158203" target="_blank" rel="noopener">PMID 43158203
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+    </a>
+    <a class="link-pill" href="https://doi.org/10.1002/cncr.70706" target="_blank" rel="noopener">DOI</a>
+    <button class="link-pill copy-pmid" data-pmid="43158203" type="button">📋 Copy PMID</button>
+  </div>
+</div>
+
+      </section>
+      <section class="col-noted">
+        <div class="section-label">
+          <span class="section-label-text secondary">Noted · 15</span>
+          <div class="section-rule soft"></div>
+        </div>
+        <div class="noted-grid">
+
+<div class="noted-item">
+  <div class="noted-head">
+    <span class="score-chip" data-score="3">3</span>
+    <span class="badge-type-mini">RCT</span>
+  </div>
+  <div class="noted-title">Lateral vs Supine Positioning During Anesthesia Recovery and Hypoxemia in Children: A Randomized Clinical Trial.</div>
+  <p class="noted-summary">Multicenter RCT in 14 Chinese hospitals (JAMA Pediatrics, n &gt; 1000) comparing lateral vs supine positioning during anesthesia recovery in children aged 1–12. Lateral positioning significantly reduced post-operative hypoxemia events. Directly relevant for pediatric ENT teams: consider positioning protocol for all same-day pediatric surgeries (tonsillectomy, adenoidectomy, myringotomy). Open-label design and Chinese center generalizability are limitations, but multicenter RCT evidence is compelling.</p>
+  <div class="noted-source">JAMA pediatrics · PMID 43147540 · <button class="copy-pmid noted-copy" data-pmid="43147540" type="button">📋 Copy</button></div>
+</div>
+
+<div class="noted-item">
+  <div class="noted-head">
+    <span class="score-chip" data-score="3">3</span>
+    <span class="badge-type-mini">Prospective</span>
+  </div>
+  <div class="noted-title">Association of Prior Surgical Completeness and Short-Term Dupilumab Outcomes for CRSwNP.</div>
+  <p class="noted-summary">Prospective study from MUSC (IFAR) examining whether extent of prior sinus surgery—quantified by the Completion of Surgery Index (CoSI)—predicts short-term dupilumab response in CRSwNP. Greater prior surgical completeness was associated with improved dupilumab response, suggesting that adequate FESS before biologic initiation optimizes outcomes. Clinically actionable: in patients with incompletely addressed sinonasal anatomy, ESS should be considered before or concurrent with biologic initiation rather than in lieu of it.</p>
+  <div class="noted-source">International forum of allergy &amp; rhinology · PMID 43162230 · <button class="copy-pmid noted-copy" data-pmid="43162230" type="button">📋 Copy</button></div>
+</div>
+
+<div class="noted-item">
+  <div class="noted-head">
+    <span class="score-chip" data-score="3">3</span>
+    <span class="badge-type-mini">Retrospective</span>
+  </div>
+  <div class="noted-title">Hypoglossal Nerve Stimulation Outcomes in Supine and Non-Supine Sleep.</div>
+  <p class="noted-summary">Retrospective cohort (Laryngoscope, University of Rochester) examining how supine and positional sleep apnea affects unilateral hypoglossal nerve stimulation (uHGNS; Inspire) outcomes. Supine-predominant and positional OSA patients had different AHI trajectories after device activation; both groups achieved clinical response, but stimulation titration strategies may need customization. Relevant to any implanting center: positional sleep testing and analysis should be routine pre-op workup and inform programming expectations.</p>
+  <div class="noted-source">The Laryngoscope · PMID 43173154 · <button class="copy-pmid noted-copy" data-pmid="43173154" type="button">📋 Copy</button></div>
+</div>
+
+<div class="noted-item">
+  <div class="noted-head">
+    <span class="score-chip" data-score="3">3</span>
+    <span class="badge-type-mini">Meta-Analysis</span><span class="badge-type-mini">Systematic Review</span>
+  </div>
+  <div class="noted-title">Risk factors for recurrence of benign paroxysmal positional vertigo: a systematic review and meta-analysis of multivariable-adjusted estimates.</div>
+  <p class="noted-summary">Meta-analysis of multivariable-adjusted estimates for BPPV recurrence risk factors (European Archives). Key independent predictors: bilateral canal involvement, vitamin D deficiency, osteoporosis, and prior BPPV episode count. These findings give practitioners evidence-based grounds to offer vitamin D supplementation and osteoporosis evaluation in BPPV patients, and to counsel high-recurrence-risk patients about likelihood of relapse. The multivariable-adjusted design avoids confounding that plagued earlier univariable reviews.</p>
+  <div class="noted-source">European archives of oto-rhino-laryngology · PMID 43145128 · <button class="copy-pmid noted-copy" data-pmid="43145128" type="button">📋 Copy</button></div>
+</div>
+
+<div class="noted-item">
+  <div class="noted-head">
+    <span class="score-chip" data-score="3">3</span>
+    <span class="badge-type-mini">Prospective</span>
+  </div>
+  <div class="noted-title">FEES Safety, Efficiency, and Timing Normative Reference Values in Community-Dwelling Older Adults.</div>
+  <p class="noted-summary">Prospective normative FEES study from Vanderbilt (Laryngoscope) in community-dwelling adults ≥60 years, using validated scales (Penetration Aspiration Scale, DIGEST-FEES, Yale Pharyngeal Residue Severity Rating Scale, New Zealand Secretion Scale). Provides reference ranges distinguishing normal aging (presbyphagia) from pathologic dysphagia, addressing a longstanding gap in FEES interpretation. Clinicians can now cite quantitative normal ranges rather than relying on clinical impression alone when interpreting FEES in elderly patients.</p>
+  <div class="noted-source">The Laryngoscope · PMID 43160705 · <button class="copy-pmid noted-copy" data-pmid="43160705" type="button">📋 Copy</button></div>
+</div>
+
+<div class="noted-item">
+  <div class="noted-head">
+    <span class="score-chip" data-score="3">3</span>
+    <span class="badge-type-mini">Retrospective</span>
+  </div>
+  <div class="noted-title">Algorithm for Parathyroid Gland Assessment on 4-Dimensional Computed Tomography.</div>
+  <p class="noted-summary">Stanford retrospective study (JAMA Otolaryngology) validating anatomic landmarks on 4D-CT to predict parathyroid adenoma embryologic origin (superior vs inferior gland), which guides operative approach. The proposed algorithmic framework incorporating vessel relationships, airway adjacency, and nodal pattern improved surgical planning accuracy. Relevant for surgeons using 4D-CT pre-operatively for primary hyperparathyroidism: the structured algorithm reduces inter-reader variability in predicting gland origin.</p>
+  <div class="noted-source">JAMA otolaryngology-- head &amp; neck surgery · PMID 43165166 · <button class="copy-pmid noted-copy" data-pmid="43165166" type="button">📋 Copy</button></div>
+</div>
+
+<div class="noted-item">
+  <div class="noted-head">
+    <span class="score-chip" data-score="3">3</span>
+    <span class="badge-type-mini">Retrospective</span>
+  </div>
+  <div class="noted-title">Early Versus Delayed Activation in Pediatric and Adult Cochlear Implant Users: Insights From 983 Cases.</div>
+  <p class="noted-summary">Large retrospective cohort (n=983, Otology &amp; Neurotology) comparing early CI activation (~1 day post-op) vs delayed activation (~4 weeks post-op) in pediatric and adult cochlear implant recipients. Early activation demonstrated equivalent audiological outcomes with improved clinical efficiency and no additional safety signal. Data support routine early activation protocols at implanting centers, reducing burden on families of pediatric patients who currently wait weeks for the first activation appointment.</p>
+  <div class="noted-source">Otology &amp; neurotology · PMID 43170208 · <button class="copy-pmid noted-copy" data-pmid="43170208" type="button">📋 Copy</button></div>
+</div>
+
+<div class="noted-item">
+  <div class="noted-head">
+    <span class="score-chip" data-score="3">3</span>
+    <span class="badge-type-mini">Retrospective</span>
+  </div>
+  <div class="noted-title">Sensorineural Hearing Loss and Risk of Neurodevelopmental Disorders in Children: A Multicenter Cohort Study.</div>
+  <p class="noted-summary">Multicenter retrospective cohort from 67 US healthcare organizations (OtoHNS, MUSC) showing children with SNHL have significantly elevated risk for incident neurodevelopmental disorders including autism spectrum disorder, ADHD, and intellectual disability compared with matched controls. The magnitude of risk and temporal relationship supports early aggressive audiologic intervention and neurodevelopmental screening protocols in all pediatric SNHL patients, beyond auditory rehabilitation alone.</p>
+  <div class="noted-source">Otolaryngology--head and neck surgery · PMID 43146574 · <button class="copy-pmid noted-copy" data-pmid="43146574" type="button">📋 Copy</button></div>
+</div>
+
+<div class="noted-item">
+  <div class="noted-head">
+    <span class="score-chip" data-score="3">3</span>
+    <span class="badge-type-mini">Retrospective</span>
+  </div>
+  <div class="noted-title">Predicting Pediatric Acute Mastoiditis Complications: Lab Tests and Machine Learning in 597 Children.</div>
+  <p class="noted-summary">Machine learning risk stratification model for predicting complications of pediatric acute mastoiditis (Laryngoscope, n=597 children). The ML model using initial admission labs outperformed traditional threshold-based scoring for identifying children requiring urgent CT imaging. Practical implication: an ML-augmented triage tool (CRP, CBC, age, laterality) could reduce unnecessary CT scans in low-risk children with acute mastoiditis while reliably flagging complicated cases.</p>
+  <div class="noted-source">The Laryngoscope · PMID 43145506 · <button class="copy-pmid noted-copy" data-pmid="43145506" type="button">📋 Copy</button></div>
+</div>
+
+<div class="noted-item">
+  <div class="noted-head">
+    <span class="score-chip" data-score="3">3</span>
+    <span class="badge-type-mini">RCT</span>
+  </div>
+  <div class="noted-title">Feasibility and Acceptability of a Patient-Directed Decision Aid for Low-Risk Thyroid Cancer: A Pilot Randomized Clinical Trial.</div>
+  <p class="noted-summary">Pilot randomized trial (JAMA Otolaryngology, University of Michigan) of CQUPLE—a patient-directed decision aid for low-risk papillary thyroid cancer—comparing active surveillance vs thyroidectomy preferences. The aid was feasible, acceptable, and improved decisional self-efficacy without increasing decisional conflict. As active surveillance for low-risk PTC becomes more prevalent, structured decision aids address a real gap in shared decision-making tools. A phase II efficacy trial is warranted.</p>
+  <div class="noted-source">JAMA otolaryngology-- head &amp; neck surgery · PMID 43165164 · <button class="copy-pmid noted-copy" data-pmid="43165164" type="button">📋 Copy</button></div>
+</div>
+
+<div class="noted-item">
+  <div class="noted-head">
+    <span class="score-chip" data-score="3">3</span>
+    <span class="badge-type-mini">Retrospective</span>
+  </div>
+  <div class="noted-title">Nodal Residual Viable Tumor Adds Prognostic Information Beyond Primary-Site Response After Neoadjuvant Immunotherapy in Head and Neck Squamous Cell Carcinoma: A Single-Center Retrospective Study of 192 Patients.</div>
+  <p class="noted-summary">Retrospective cohort of 192 HNSCC patients (Cancers) showing that nodal residual viable tumor (RVT) depth after neoadjuvant immunotherapy adds independent prognostic information beyond primary tumor-site pathologic response. Specifically, complete nodal response predicted better disease-free survival even in primary-site partial responders. Complements PMID 43158203 in this digest—both studies support incorporating structured nodal response grading into post-neoadjuvant HNSCC pathology reports.</p>
+  <div class="noted-source">Cancers · PMID 43173967 · <button class="copy-pmid noted-copy" data-pmid="43173967" type="button">📋 Copy</button></div>
+</div>
+
+<div class="noted-item">
+  <div class="noted-head">
+    <span class="score-chip" data-score="3">3</span>
+    <span class="badge-type-mini">Case Series</span>
+  </div>
+  <div class="noted-title">Immune checkpoint inhibitor-induced ototoxicity in melanoma: A multicentre case series and structured narrative review.</div>
+  <p class="noted-summary">Multicenter case series plus PRISMA-informed narrative review of immune checkpoint inhibitor-induced ototoxicity in melanoma (European Journal of Cancer). ICI ototoxicity is under-recognized: patients develop sensorineural hearing loss, tinnitus, and vertigo without recognized guidelines for management. The review proposes a management algorithm and highlights the need for baseline audiometry before ICI initiation. ENT practitioners should be aware they may receive referrals for ICI-related audiovestibular toxicity from oncology services.</p>
+  <div class="noted-source">European journal of cancer (Oxford, England · PMID 43153912 · <button class="copy-pmid noted-copy" data-pmid="43153912" type="button">📋 Copy</button></div>
+</div>
+
+<div class="noted-item">
+  <div class="noted-head">
+    <span class="score-chip" data-score="3">3</span>
+    <span class="badge-type-mini">RCT</span>
+  </div>
+  <div class="noted-title">BiZact™ versus cold steel dissection tonsillectomy in children and adolescents: A randomized pilot trial.</div>
+  <p class="noted-summary">Single-blind randomized pilot trial (European Archives) comparing BiZact™ bipolar tonsillectomy device vs conventional cold steel dissection in children and adolescents (n=~60). BiZact demonstrated comparable hemostasis to cold steel with potentially faster operative times; post-tonsillectomy hemorrhage rates and pain scores were the key safety endpoints. As a pilot trial from a single center in Saudi Arabia, this provides early-phase feasibility data only—larger multicenter RCTs are needed before changing tonsillectomy technique recommendations.</p>
+  <div class="noted-source">European archives of oto-rhino-laryngology · PMID 43145125 · <button class="copy-pmid noted-copy" data-pmid="43145125" type="button">📋 Copy</button></div>
+</div>
+
+<div class="noted-item">
+  <div class="noted-head">
+    <span class="score-chip" data-score="3">3</span>
+    <span class="badge-type-mini">Pop. Cohort</span>
+  </div>
+  <div class="noted-title">Pregnancy and Survival Outcomes in Thyroid Cancer.</div>
+  <p class="noted-summary">Large population-based cohort (JAMA Network Open, 7 US states) linking cancer registry and birth records to examine whether pregnancy at or after thyroid cancer diagnosis affects survival. Pregnancy was not associated with worse overall or disease-specific survival, providing important reassurance for reproductive-age women counseled about fertility after thyroid cancer. This data can directly inform reproductive counseling discussions with women of childbearing age who present with well-differentiated thyroid cancer.</p>
+  <div class="noted-source">JAMA network open · PMID 43159090 · <button class="copy-pmid noted-copy" data-pmid="43159090" type="button">📋 Copy</button></div>
+</div>
+
+<div class="noted-item">
+  <div class="noted-head">
+    <span class="score-chip" data-score="2">2</span>
+    <span class="badge-type-mini">Retrospective</span>
+  </div>
+  <div class="noted-title">Hierarchical prioritisation of laryngostroboscopic and clinical features for distinguishing malignant from benign vocal fold disease: a retrospective study of 305 patients.</div>
+  <p class="noted-summary">Retrospective study of 305 patients (European Archives) using hierarchical feature prioritization from laryngostroboscopy to distinguish malignant from benign vocal fold lesions. Loss of mucosal wave, irregular surface, and vascular irregularity ranked highest as independent malignancy predictors. Combined with clinical features, a scoring tool achieved high sensitivity for vocal fold carcinoma. Useful for laryngologists systematically scoring stroboscopic findings; supports formal structured reporting for all laryngostroboscopy examinations with suspicious lesions.</p>
+  <div class="noted-source">European archives of oto-rhino-laryngology · PMID 43145127 · <button class="copy-pmid noted-copy" data-pmid="43145127" type="button">📋 Copy</button></div>
+</div>
+
+        </div>
+        <footer class="report-footer">
+          <span>Run · December 14 · 05:10 ET</span>
+          <div style="display:flex;gap:1.5rem;">
+            <span style="display:flex;align-items:center;gap:0.5rem;"><span style="width:8px;height:8px;background:var(--forest);border-radius:50%;display:inline-block;"></span> Sonnet 4.6</span>
+            <span style="display:flex;align-items:center;gap:0.5rem;"><span style="width:8px;height:8px;background:var(--forest-soft);border-radius:50%;display:inline-block;"></span> Source: PubMed</span>
+          </div>
+        </footer>
+      </section>
+    </div>
+  </div>
+</main>
+<script type="application/json" id="digest-data">
+{"meta": {"date": "2026-12-14", "surfaced": 1151, "per_bucket": {"otology": 126, "rhinology": 112, "laryngology": 200, "airway": 86, "sleep": 12, "oncology": 200, "facial_plastic": 200, "pediatric": 200, "crossover": 3, "policy": 12}}, "must_read": [{"pmid": "43149729", "score": 5, "novel_technique": false, "study_type": "Clinical Trial (Single-Arm)", "n": null, "rationale": "Published in Nature Medicine \u2014 the highest-impact basic/clinical journal. AAV gene therapy targeting inner hair cells in DFNB9 (OTOF-related) congenital deafness is a practice-defining advance: demonstrates improved IHC specificity and transduction efficiency over prior vectors, with a dose-escalation safety/efficacy trial. Represents a likely-approved therapy on a 2\u20133-year horizon for bilateral severe-profound congenital deafness.", "journal": "Nature medicine", "journal_impact_factor": null, "title": "Inner hair cell-targeted AAV gene therapy in DFNB9 congenital deafness: a single-arm trial.", "authors": ["Chen Y", "Cheng Z", "Han K", "Li Y", "Chen J", "Ma Y", "Sun Y", "Chen S", "Liu G", "Zhang Y", "Liu J", "Chu C", "Lu Y", "Xu S", "Chai Y", "Zhong G", "Tao Y", "Wu H"], "authors_display": "Chen Y, Cheng Z, Han K et al.", "senior_author": "Wu H", "senior_affiliation": "Department of Otolaryngology-Head and Neck Surgery, Ninth People's Hospital, Shanghai Jiao Tong Univ", "doi": "10.1038/s41591-026-04763-2", "badges": ["Clinical Trial"]}, {"pmid": "43159168", "score": 4, "novel_technique": false, "study_type": "Systematic Review / Meta-Analysis of RCTs", "n": null, "rationale": "Published in International Forum of Allergy & Rhinology \u2014 the specialty flagship for rhinology. First meta-analysis to report domain-specific SNOT-22 outcomes (nasal, sleep, function, emotion, ear/face) for biologic therapies in CRSwNP, allowing clinicians to counsel patients on which symptom clusters respond best and how durably. Directly informs dupilumab, benralizumab, omalizumab prescribing conversations.", "journal": "International forum of allergy & rhinology", "journal_impact_factor": null, "title": "Short- and Long-Term Effects of Biologic Therapies on SNOT-22 Domain-Specific Health-Related Quality-of-Life Burden in Chronic Rhinosinusitis With Nasal Polyps: A Systematic Review and Meta-Analysis of Randomized Controlled Trials Data.", "authors": ["Wang X", "Hu C", "He Z", "Li X", "Pan M"], "authors_display": "Wang X, Hu C, He Z et al.", "senior_author": "Pan M", "senior_affiliation": "Vienna Airway Lab, Department of Otolaryngology, Head and Neck Surgery, Medical University of Vienna", "doi": "10.1002/alr.70315", "badges": ["RCT"]}, {"pmid": "43165234", "score": 4, "novel_technique": false, "study_type": "Systematic Review (Synthesis Without Meta-Analysis)", "n": null, "rationale": "IFAR flagship journal. ETI (Trikafta) has transformed cystic fibrosis lung disease; this systematic review systematically addresses what happens to sinonasal disease and need for ESS in CF patients on ETI. Clinically urgent because ENT surgeons are actively managing this population, and the answer about whether to defer/cancel FESS in ETI-treated CF patients has practice implications today.", "journal": "International forum of allergy & rhinology", "journal_impact_factor": null, "title": "Elexacaftor-Tezacaftor-Ivacaftor and Chronic Rhinosinusitis in Cystic Fibrosis: A Systematic Review With Synthesis Without Meta-Analysis.", "authors": ["Alanazi RK", "Magboul N", "Alokby G"], "authors_display": "Alanazi RK, Magboul N, Alokby G", "senior_author": "Alokby G", "senior_affiliation": "Department of Otolaryngology-Head and Neck Surgery, King Faisal Specialist Hospital and Research Cen", "doi": "10.1002/alr.70317", "badges": ["Meta-Analysis", "Systematic Review"]}, {"pmid": "43164437", "score": 4, "novel_technique": false, "study_type": "Systematic Review", "n": null, "rationale": "Published in Otolaryngology\u2013Head & Neck Surgery (flagship journal). Addresses a live clinical controversy: current National Comprehensive Cancer Network and ASTRO guidelines recommend adjuvant chemoradiotherapy for HPV+ OPSCC with extranodal extension or positive margins\u2014despite those guidelines being derived from HPV-negative disease trials. This is the first systematic review directly asking whether the chemo component improves outcomes in the HPV+ subset.", "journal": "Otolaryngology--head and neck surgery", "journal_impact_factor": null, "title": "Does Adjuvant Chemotherapy Improve Outcomes in HPV+ Oropharyngeal Cancer with Extranodal Extension? A Systematic Review.", "authors": ["Zarrella D", "Caraway JJ", "Oroho M", "Mckenzie S", "Heckman C", "Wistermayer P"], "authors_display": "Zarrella D, Caraway JJ, Oroho M et al.", "senior_author": "Wistermayer P", "senior_affiliation": "Department of Otolaryngology-Head and Neck Surgery, Walter Reed National Military Medical Center, Be", "doi": "10.1002/ohn.70543", "badges": ["Systematic Review"]}, {"pmid": "43158203", "score": 4, "novel_technique": false, "study_type": "Post-Hoc Secondary Analysis (Prospective Trials)", "n": null, "rationale": "Published in Cancer (flagship oncology journal), senior author at University of Pittsburgh UPMC (prominent academic center). Addresses a clinically urgent gap: as neoadjuvant immune checkpoint inhibitor regimens become standard for resectable HNSCC, the traditional adjuvant-risk framework (derived from treatment-naive surgical specimens) may misclassify patients. This post-hoc analysis of 3 prospective trials is the strongest evidence yet on the prognostic role of residual nodal disease specifically in this ICI-treated context.", "journal": "Cancer", "journal_impact_factor": null, "title": "Impact of residual nodal disease on survival after neoadjuvant immunotherapy for head and neck squamous cell carcinoma.", "authors": ["Harris MK", "Zandberg DP", "Harkins T", "Chinn SB", "Kim S", "Kelly Z", "Smith JD", "Spector ME", "Sridharan S", "Vujanovic L", "Zevallos JP", "Ferris RL", "Contrera KJ"], "authors_display": "Harris MK, Zandberg DP, Harkins T et al.", "senior_author": "Contrera KJ", "senior_affiliation": "Department of Otolaryngology-Head and Neck Surgery, University of Pittsburgh Medical Center, Pittsbu", "doi": "10.1002/cncr.70706", "badges": ["Prospective"]}], "noted": [{"pmid": "43147540", "score": 3, "novel_technique": false, "study_type": "RCT", "journal": "JAMA pediatrics", "title": "Lateral vs Supine Positioning During Anesthesia Recovery and Hypoxemia in Children: A Randomized Clinical Trial.", "summary": "Multicenter RCT in 14 Chinese hospitals (JAMA Pediatrics, n > 1000) comparing lateral vs supine positioning during anesthesia recovery in children aged 1\u201312. Lateral positioning significantly reduced post-operative hypoxemia events. Directly relevant for pediatric ENT teams: consider positioning protocol for all same-day pediatric surgeries (tonsillectomy, adenoidectomy, myringotomy). Open-label design and Chinese center generalizability are limitations, but multicenter RCT evidence is compelling.", "badges": ["RCT"], "doi": "10.1001/jamapediatrics.2026.5869"}, {"pmid": "43162230", "score": 3, "novel_technique": false, "study_type": "Prospective Cohort", "journal": "International forum of allergy & rhinology", "title": "Association of Prior Surgical Completeness and Short-Term Dupilumab Outcomes for CRSwNP.", "summary": "Prospective study from MUSC (IFAR) examining whether extent of prior sinus surgery\u2014quantified by the Completion of Surgery Index (CoSI)\u2014predicts short-term dupilumab response in CRSwNP. Greater prior surgical completeness was associated with improved dupilumab response, suggesting that adequate FESS before biologic initiation optimizes outcomes. Clinically actionable: in patients with incompletely addressed sinonasal anatomy, ESS should be considered before or concurrent with biologic initiation rather than in lieu of it.", "badges": ["Prospective"], "doi": "10.1002/alr.70318"}, {"pmid": "43173154", "score": 3, "novel_technique": false, "study_type": "Retrospective Cohort", "journal": "The Laryngoscope", "title": "Hypoglossal Nerve Stimulation Outcomes in Supine and Non-Supine Sleep.", "summary": "Retrospective cohort (Laryngoscope, University of Rochester) examining how supine and positional sleep apnea affects unilateral hypoglossal nerve stimulation (uHGNS; Inspire) outcomes. Supine-predominant and positional OSA patients had different AHI trajectories after device activation; both groups achieved clinical response, but stimulation titration strategies may need customization. Relevant to any implanting center: positional sleep testing and analysis should be routine pre-op workup and inform programming expectations.", "badges": ["Retrospective"], "doi": "10.1002/lary.71097"}, {"pmid": "43145128", "score": 3, "novel_technique": false, "study_type": "Systematic Review / Meta-Analysis", "journal": "European archives of oto-rhino-laryngology", "title": "Risk factors for recurrence of benign paroxysmal positional vertigo: a systematic review and meta-analysis of multivariable-adjusted estimates.", "summary": "Meta-analysis of multivariable-adjusted estimates for BPPV recurrence risk factors (European Archives). Key independent predictors: bilateral canal involvement, vitamin D deficiency, osteoporosis, and prior BPPV episode count. These findings give practitioners evidence-based grounds to offer vitamin D supplementation and osteoporosis evaluation in BPPV patients, and to counsel high-recurrence-risk patients about likelihood of relapse. The multivariable-adjusted design avoids confounding that plagued earlier univariable reviews.", "badges": ["Meta-Analysis", "Systematic Review"], "doi": "10.1007/s00405-026-10852-2"}, {"pmid": "43160705", "score": 3, "novel_technique": false, "study_type": "Prospective Cohort", "journal": "The Laryngoscope", "title": "FEES Safety, Efficiency, and Timing Normative Reference Values in Community-Dwelling Older Adults.", "summary": "Prospective normative FEES study from Vanderbilt (Laryngoscope) in community-dwelling adults \u226560 years, using validated scales (Penetration Aspiration Scale, DIGEST-FEES, Yale Pharyngeal Residue Severity Rating Scale, New Zealand Secretion Scale). Provides reference ranges distinguishing normal aging (presbyphagia) from pathologic dysphagia, addressing a longstanding gap in FEES interpretation. Clinicians can now cite quantitative normal ranges rather than relying on clinical impression alone when interpreting FEES in elderly patients.", "badges": ["Prospective"], "doi": "10.1002/lary.71103"}, {"pmid": "43165166", "score": 3, "novel_technique": false, "study_type": "Retrospective Cohort", "journal": "JAMA otolaryngology-- head & neck surgery", "title": "Algorithm for Parathyroid Gland Assessment on 4-Dimensional Computed Tomography.", "summary": "Stanford retrospective study (JAMA Otolaryngology) validating anatomic landmarks on 4D-CT to predict parathyroid adenoma embryologic origin (superior vs inferior gland), which guides operative approach. The proposed algorithmic framework incorporating vessel relationships, airway adjacency, and nodal pattern improved surgical planning accuracy. Relevant for surgeons using 4D-CT pre-operatively for primary hyperparathyroidism: the structured algorithm reduces inter-reader variability in predicting gland origin.", "badges": ["Retrospective"], "doi": "10.1001/jamaoto.2026.3877"}, {"pmid": "43170208", "score": 3, "novel_technique": false, "study_type": "Retrospective Cohort", "journal": "Otology & neurotology", "title": "Early Versus Delayed Activation in Pediatric and Adult Cochlear Implant Users: Insights From 983 Cases.", "summary": "Large retrospective cohort (n=983, Otology & Neurotology) comparing early CI activation (~1 day post-op) vs delayed activation (~4 weeks post-op) in pediatric and adult cochlear implant recipients. Early activation demonstrated equivalent audiological outcomes with improved clinical efficiency and no additional safety signal. Data support routine early activation protocols at implanting centers, reducing burden on families of pediatric patients who currently wait weeks for the first activation appointment.", "badges": ["Retrospective"], "doi": "10.1097/MAO.0000000000005137"}, {"pmid": "43146574", "score": 3, "novel_technique": false, "study_type": "Retrospective Cohort", "journal": "Otolaryngology--head and neck surgery", "title": "Sensorineural Hearing Loss and Risk of Neurodevelopmental Disorders in Children: A Multicenter Cohort Study.", "summary": "Multicenter retrospective cohort from 67 US healthcare organizations (OtoHNS, MUSC) showing children with SNHL have significantly elevated risk for incident neurodevelopmental disorders including autism spectrum disorder, ADHD, and intellectual disability compared with matched controls. The magnitude of risk and temporal relationship supports early aggressive audiologic intervention and neurodevelopmental screening protocols in all pediatric SNHL patients, beyond auditory rehabilitation alone.", "badges": ["Retrospective"], "doi": "10.1002/ohn.70539"}, {"pmid": "43145506", "score": 3, "novel_technique": false, "study_type": "Retrospective Cohort", "journal": "The Laryngoscope", "title": "Predicting Pediatric Acute Mastoiditis Complications: Lab Tests and Machine Learning in 597 Children.", "summary": "Machine learning risk stratification model for predicting complications of pediatric acute mastoiditis (Laryngoscope, n=597 children). The ML model using initial admission labs outperformed traditional threshold-based scoring for identifying children requiring urgent CT imaging. Practical implication: an ML-augmented triage tool (CRP, CBC, age, laterality) could reduce unnecessary CT scans in low-risk children with acute mastoiditis while reliably flagging complicated cases.", "badges": ["Retrospective"], "doi": "10.1002/lary.71094"}, {"pmid": "43165164", "score": 3, "novel_technique": false, "study_type": "Pilot RCT", "journal": "JAMA otolaryngology-- head & neck surgery", "title": "Feasibility and Acceptability of a Patient-Directed Decision Aid for Low-Risk Thyroid Cancer: A Pilot Randomized Clinical Trial.", "summary": "Pilot randomized trial (JAMA Otolaryngology, University of Michigan) of CQUPLE\u2014a patient-directed decision aid for low-risk papillary thyroid cancer\u2014comparing active surveillance vs thyroidectomy preferences. The aid was feasible, acceptable, and improved decisional self-efficacy without increasing decisional conflict. As active surveillance for low-risk PTC becomes more prevalent, structured decision aids address a real gap in shared decision-making tools. A phase II efficacy trial is warranted.", "badges": ["RCT"], "doi": "10.1001/jamaoto.2026.3952"}, {"pmid": "43173967", "score": 3, "novel_technique": false, "study_type": "Retrospective Cohort", "journal": "Cancers", "title": "Nodal Residual Viable Tumor Adds Prognostic Information Beyond Primary-Site Response After Neoadjuvant Immunotherapy in Head and Neck Squamous Cell Carcinoma: A Single-Center Retrospective Study of 192 Patients.", "summary": "Retrospective cohort of 192 HNSCC patients (Cancers) showing that nodal residual viable tumor (RVT) depth after neoadjuvant immunotherapy adds independent prognostic information beyond primary tumor-site pathologic response. Specifically, complete nodal response predicted better disease-free survival even in primary-site partial responders. Complements PMID 43158203 in this digest\u2014both studies support incorporating structured nodal response grading into post-neoadjuvant HNSCC pathology reports.", "badges": ["Retrospective"], "doi": "10.3390/cancers18233919"}, {"pmid": "43153912", "score": 3, "novel_technique": false, "study_type": "Case Series / Narrative Review", "journal": "European journal of cancer (Oxford, England", "title": "Immune checkpoint inhibitor-induced ototoxicity in melanoma: A multicentre case series and structured narrative review.", "summary": "Multicenter case series plus PRISMA-informed narrative review of immune checkpoint inhibitor-induced ototoxicity in melanoma (European Journal of Cancer). ICI ototoxicity is under-recognized: patients develop sensorineural hearing loss, tinnitus, and vertigo without recognized guidelines for management. The review proposes a management algorithm and highlights the need for baseline audiometry before ICI initiation. ENT practitioners should be aware they may receive referrals for ICI-related audiovestibular toxicity from oncology services.", "badges": ["Case Series"], "doi": "10.1016/j.ejca.2026.118218"}, {"pmid": "43145125", "score": 3, "novel_technique": false, "study_type": "Pilot RCT", "journal": "European archives of oto-rhino-laryngology", "title": "BiZact\u2122 versus cold steel dissection tonsillectomy in children and adolescents: A randomized pilot trial.", "summary": "Single-blind randomized pilot trial (European Archives) comparing BiZact\u2122 bipolar tonsillectomy device vs conventional cold steel dissection in children and adolescents (n=~60). BiZact demonstrated comparable hemostasis to cold steel with potentially faster operative times; post-tonsillectomy hemorrhage rates and pain scores were the key safety endpoints. As a pilot trial from a single center in Saudi Arabia, this provides early-phase feasibility data only\u2014larger multicenter RCTs are needed before changing tonsillectomy technique recommendations.", "badges": ["RCT"], "doi": "10.1007/s00405-026-10863-z"}, {"pmid": "43159090", "score": 3, "novel_technique": false, "study_type": "Population-Based Cohort", "journal": "JAMA network open", "title": "Pregnancy and Survival Outcomes in Thyroid Cancer.", "summary": "Large population-based cohort (JAMA Network Open, 7 US states) linking cancer registry and birth records to examine whether pregnancy at or after thyroid cancer diagnosis affects survival. Pregnancy was not associated with worse overall or disease-specific survival, providing important reassurance for reproductive-age women counseled about fertility after thyroid cancer. This data can directly inform reproductive counseling discussions with women of childbearing age who present with well-differentiated thyroid cancer.", "badges": ["Pop. Cohort"], "doi": "10.1001/jamanetworkopen.2026.48037"}, {"pmid": "43145127", "score": 2, "novel_technique": false, "study_type": "Retrospective Cohort", "journal": "European archives of oto-rhino-laryngology", "title": "Hierarchical prioritisation of laryngostroboscopic and clinical features for distinguishing malignant from benign vocal fold disease: a retrospective study of 305 patients.", "summary": "Retrospective study of 305 patients (European Archives) using hierarchical feature prioritization from laryngostroboscopy to distinguish malignant from benign vocal fold lesions. Loss of mucosal wave, irregular surface, and vascular irregularity ranked highest as independent malignancy predictors. Combined with clinical features, a scoring tool achieved high sensitivity for vocal fold carcinoma. Useful for laryngologists systematically scoring stroboscopic findings; supports formal structured reporting for all laryngostroboscopy examinations with suspicious lesions.", "badges": ["Retrospective"], "doi": "10.1007/s00405-026-10860-2"}], "all_papers_summary": [{"pmid": "43145125", "title": "BiZact\u2122 versus cold steel dissection tonsillectomy in children and adolescents: A randomized pilot trial.", "journal": "European archives of oto-rhino-laryngology : official journa", "score": 4, "study_type": "RCT", "abstract": "Tonsillectomy is a common pediatric procedure. Multiple techniques exist, yet no single method has been established as the standard of care. This randomized pilot trial evaluates surgical outcomes of the BiZact\u2122 device compared with the conventional cold steel dissection technique in children and ad"}, {"pmid": "43145128", "title": "Risk factors for recurrence of benign paroxysmal positional vertigo: a systematic review and meta-analysis of multivariable-adjusted estimates.", "journal": "European archives of oto-rhino-laryngology : official journa", "score": 4, "study_type": "Meta-Analysis/SR", "abstract": "To synthesize multivariable-adjusted evidence on demographic, comorbid, biochemical, and otologic factors associated with recurrence of benign paroxysmal positional vertigo (BPPV) after successful treatment. PubMed, Scopus, and Web of Science were searched through April 29, 2026, without language or"}, {"pmid": "43146213", "title": "Multi-Omics and Artificial Intelligence in Breast Cancer Biomarker Discovery: A Narrative Review.", "journal": "Breast cancer (Dove Medical Press)", "score": 4, "study_type": "Meta-Analysis/SR", "abstract": "Breast cancer remains the leading cause of malignancy-related death among women worldwide, and the limitations of static receptor-based subtyping (ER, PR, HER2) are increasingly recognized as receptor status converts in up to 40% of metastatic cases and after neoadjuvant therapy. This narrative revi"}, {"pmid": "43147540", "title": "Lateral vs Supine Positioning During Anesthesia Recovery and Hypoxemia in Children: A Randomized Clinical Trial.", "journal": "JAMA pediatrics", "score": 4, "study_type": "RCT", "abstract": "Hypoxemia frequently complicates pediatric anesthesia recovery. Lateral positioning may improve ventilation and reduce that risk, but randomized evidence is limited. To compare postoperative hypoxemia between children in the lateral vs supine position during anesthesia recovery. This open-label rand"}, {"pmid": "43149729", "title": "Inner hair cell-targeted AAV gene therapy in DFNB9 congenital deafness: a single-arm trial.", "journal": "Nature medicine", "score": 4, "study_type": "RCT", "abstract": "Recent clinical trials have established proof of concept for adeno-associated virus (AAV)-mediated OTOF gene replacement in DFNB9 patients. Although currently available AAV vectors have demonstrated substantial efficacy and safety, further improvements in inner hair cell (IHC) specificity and transd"}, {"pmid": "43150996", "title": "Multidisciplinary robotic surgery programmes and unplanned conversion to open surgery (CONVERT): a prospective multicentre cohort study from PECROP-0002.", "journal": "The Lancet regional health. Europe", "score": 4, "study_type": "Prospective Cohort", "abstract": "The robotic surgery learning curve is increasingly recognized as a collective institutional phenomenon rather than a purely individual one. Whether multidisciplinary integration on a shared robotic platform independently reduces unplanned conversion risk remains unknown. We investigated this questio"}, {"pmid": "43153222", "title": "Lidocaine Paracervical Block and Intrauterine Device Placement Pain: A Systematic Review and Meta-Analysis.", "journal": "JAMA network open", "score": 4, "study_type": "Meta-Analysis/SR", "abstract": "A lidocaine paracervical block may reduce pain during intrauterine device (IUD) placement. However, existing meta-analyses are outdated or incomplete. To estimate the association between paracervical blocks and IUD placement pain. PubMed, Embase, and ClinicalTrials.gov were systematically searched. "}, {"pmid": "43158203", "title": "Impact of residual nodal disease on survival after neoadjuvant immunotherapy for head and neck squamous cell carcinoma.", "journal": "Cancer", "score": 4, "study_type": "RCT", "abstract": "An adjuvant-risk framework after neoadjuvant immunotherapy relies on traditional pathologic risk criteria derived from treatment-naive patients. The authors investigated the prognostic significance of residual nodal disease relative to these criteria after neoadjuvant immunotherapy for mucosal head "}, {"pmid": "43159090", "title": "Pregnancy and Survival Outcomes in Thyroid Cancer.", "journal": "JAMA network open", "score": 4, "study_type": "Prospective Cohort", "abstract": "Thyroid cancer (TC) is common among women of reproductive age, yet the effect of pregnancy on survival remains unclear. To examine whether pregnancy at or after TC diagnosis is associated with survival outcomes. This population-based cohort study included US women aged 20 to 49 years diagnosed with "}, {"pmid": "43159168", "title": "Short- and Long-Term Effects of Biologic Therapies on SNOT-22 Domain-Specific Health-Related Quality-of-Life Burden in Chronic Rhinosinusitis With Nasal Polyps: A Systematic Review and Meta-Analysis of Randomized Controlled Trials Data.", "journal": "International forum of allergy & rhinology", "score": 4, "study_type": "Meta-Analysis/SR", "abstract": "Biologic therapies improve chronic rhinosinusitis with nasal polyps (CRSwNP) outcomes, but prior syntheses have largely emphasized conventional endpoints and SNOT-22 total score. We evaluated whether biologics improve patient-reported SNOT-22 domain-specific health-related quality of life (HRQoL) bu"}, {"pmid": "43160705", "title": "FEES Safety, Efficiency, and Timing Normative Reference Values in Community-Dwelling Older Adults.", "journal": "The Laryngoscope", "score": 4, "study_type": "RCT", "abstract": "Limited flexible endoscopic evaluation of swallowing (FEES) normative reference data for validated rating scales exist to differentiate presbyphagia and dysphagia. We aimed to expand upon normative reference data in older adults. We conducted FEES in community-dwelling adults \u2265\u200960\u2009years old. Duplica"}, {"pmid": "43164437", "title": "Does Adjuvant Chemotherapy Improve Outcomes in HPV+ Oropharyngeal Cancer with Extranodal Extension? A Systematic Review.", "journal": "Otolaryngology--head and neck surgery : official journal of ", "score": 4, "study_type": "Meta-Analysis/SR", "abstract": "Current management guidelines for HPV+ oropharyngeal squamous cell carcinoma (OPSCC) with extranodal extension (ENE) or positive surgical margins (PSM) recommend adjuvant chemotherapy and radiotherapy, despite being based on research involving HPV- disease. It remains unclear if adjuvant chemotherap"}, {"pmid": "43165016", "title": "Viewing Sarcopenic Dysphagia Through a Delirium Lens: the Case Against a Unicausal Standard.", "journal": "Dysphagia", "score": 4, "study_type": "Meta-Analysis/SR", "abstract": "A recent systematic review in this journal concluded that the causal basis of sarcopenic dysphagia has yet to be established, in part because many affected patients have other conditions that independently cause dysphagia. We agree that dysphagia in older people is multifactorial, but we disagree wi"}, {"pmid": "43165164", "title": "Feasibility and Acceptability of a Patient-Directed Decision Aid for Low-Risk Thyroid Cancer: A Pilot Randomized Clinical Trial.", "journal": "JAMA otolaryngology-- head & neck surgery", "score": 4, "study_type": "RCT", "abstract": "Low-risk thyroid cancer management options have equivalent oncologic outcomes but distinct risk-benefit profiles. Patients often lack adequate information to participate effectively in treatment decisions. To evaluate the feasibility and acceptability of CQUPLE, a patient-directed treatment decision"}, {"pmid": "43165189", "title": "A Phase I/II Study of Botensilimab, Balstilimab and Regorafenib (BBR) in Chemotherapy-Resistant Microsatellite Stable Metastatic Colorectal Cancer.", "journal": "Clinical cancer research : an official journal of the Americ", "score": 4, "study_type": "RCT", "abstract": "Botensilimab, an Fc-enhanced CTLA-4 antibody, combined with the PD-1 antibody balstilimab is active in microsatellite stable (MSS) metastatic colorectal cancer (mCRC) without liver metastases (LM). We evaluated safety, recommended phase 2 dose (RP2D), and activity of adding regorafenib (BBR). In thi"}, {"pmid": "43165234", "title": "Elexacaftor-Tezacaftor-Ivacaftor and Chronic Rhinosinusitis in Cystic Fibrosis: A Systematic Review With Synthesis Without Meta-Analysis.", "journal": "International forum of allergy & rhinology", "score": 4, "study_type": "Meta-Analysis/SR", "abstract": "Chronic rhinosinusitis affects most people with cystic fibrosis (CF). Although elexacaftor-tezacaftor-ivacaftor (ETI) has transformed CF treatment, its effects on sinonasal disease, particularly the need for endoscopic sinus surgery (ESS), remain uncertain. We searched PubMed, Web of Science, Scopus"}, {"pmid": "43166885", "title": "The Single-Stage Paramedian Forehead Flap: A Systematic Review.", "journal": "Facial plastic surgery : FPS", "score": 4, "study_type": "Meta-Analysis/SR", "abstract": "Introduction Single-stage paramedian forehead flap (PMFF) reconstruction of nasal and medial canthal defects has been proposed as an alternative to traditional multi-stage approaches, but the range of described techniques and their associated outcomes remain incompletely characterized. Objectives & "}, {"pmid": "43166896", "title": "Common Pitfalls in Interpreting Clinical Research: A Practical Guide for Rhinologists.", "journal": "Journal of rhinology : official journal of the Korean Rhinol", "score": 4, "study_type": "Meta-Analysis/SR", "abstract": "Rhinology has evolved rapidly, and contemporary evidence increasingly comes from observational studies, surgical cohort analyses, real-world evidence, and administrative healthcare databases. Although these designs can provide important clinical insights, misinterpretation of published evidence may "}, {"pmid": "43166897", "title": "Complicated Rhinolithiasis: A Systematic Review.", "journal": "Journal of rhinology : official journal of the Korean Rhinol", "score": 4, "study_type": "Meta-Analysis/SR", "abstract": "Although rhinolithiasis is often localized, complicated cases may cause clinically significant pathology in surrounding tissues or adjacent structures, affecting diagnosis and management. This systematic review described the clinical spectrum, anatomical involvement, diagnostic evaluation, and manag"}, {"pmid": "43166903", "title": "Efficacy and Safety of Platelet-Rich Fibrin in Septoplasty: A Systematic Review of Randomized Controlled Trials.", "journal": "Journal of rhinology : official journal of the Korean Rhinol", "score": 4, "study_type": "Meta-Analysis/SR", "abstract": "This study aimed to assess the efficacy and safety of adding platelet-rich fibrin (PRF) to septoplasty. PubMed, Scopus, Web of Science, Embase, EBSCO, ProQuest, Epistemonikos, and the Cochrane Central Register of Controlled Trials were searched from inception through August 12, 2026. Postoperative p"}, {"pmid": "43166904", "title": "Alternative Stabilization Strategies Versus Conventional Non-Absorbable Packing After Septoplasty: A Systematic Review and Meta-Analysis by Intervention Class.", "journal": "Journal of rhinology : official journal of the Korean Rhinol", "score": 4, "study_type": "Meta-Analysis/SR", "abstract": "Several methods can replace conventional non-absorbable packing for stabilization after septoplasty, but whether their effects differ by intervention class remains uncertain. This review examined postoperative outcomes with suture-based techniques, splint-based techniques, packing-free approaches, a"}, {"pmid": "43170231", "title": "Commentary on \"Effect of Nonablative Medical Therapy on Progression of Hearing Loss in Meni\u00e8re Disease: A Systematic Review and Meta-Analysis\".", "journal": "Otology & neurotology : official publication of the American", "score": 4, "study_type": "Meta-Analysis/SR", "abstract": ""}, {"pmid": "43171079", "title": "Drug Manufacturer Payments to Oncologists and Aggressive End-of-Life Cancer Care.", "journal": "JAMA health forum", "score": 4, "study_type": "Prospective Cohort", "abstract": "There is a concern that pharmaceutical industry payments may influence physicians' prescribing decisions, and such payments have been associated with some low-value cancer care practices. Whether industry payments are associated with end-of-life cancer care quality is unknown. To determine whether o"}, {"pmid": "43171080", "title": "Private Equity Acquisition and Bed Availability at Perinatal- and Pediatric-Serving Hospitals.", "journal": "JAMA health forum", "score": 4, "study_type": "Prospective Cohort", "abstract": "Private equity (PE) acquisition of acute care hospitals is rising, but its association with pediatric inpatient capacity is unclear. To assess, in a national cohort, changes in bed counts and closures for well newborn, neonatal intensive care unit, pediatric floor, and pediatric intensive care unit "}, {"pmid": "43172754", "title": "Caregiver burden and patient quality of life after percutaneous endoscopic gastrostomy: a longitudinal dyadic mixed-methods study protocol.", "journal": "BMJ open", "score": 4, "study_type": "RCT", "abstract": "Percutaneous endoscopic gastrostomy provides long-term enteral nutrition for patients with severe dysphagia. Transitioning to home-based tube feeding shifts substantial medical responsibilities to informal caregivers and is associated with informal caregiver burden. Concurrently, patients experience"}, {"pmid": "43172756", "title": "Non-invasive stimulation of the greater occipital nerve paired with attention-demanding auditory perceptual learning for chronic tonal tinnitus: protocol for a double-blind, sham-controlled randomised controlled trial in Dublin, Ireland.", "journal": "BMJ open", "score": 4, "study_type": "RCT", "abstract": "Predictive coding frameworks have been used to explain how maladaptive changes in auditory input, attention and prior expectations might contribute to tinnitus persistence. Meanwhile, non-invasive transcutaneous electrical (direct-current) stimulation of the greater occipital nerve (NITESGON) is pro"}, {"pmid": "43173155", "title": "Comparative Effectiveness of Nasal Packing and Septal Stabilization Techniques After Septoplasty.", "journal": "The Laryngoscope", "score": 4, "study_type": "Meta-Analysis/SR", "abstract": "Postoperative nasal packing has traditionally been used after septoplasty to reduce bleeding and stabilize the septum, but conventional non-absorbable packing is often associated with patient discomfort. This network meta-analysis compared septal stabilization techniques after septoplasty. PubMed, E"}, {"pmid": "43173852", "title": "Effect of Radioactive Iodine (Iodine-131) on Female Reproductive Outcomes Post-Thyroid Cancer Treatment: A Systematic Review.", "journal": "Cancers", "score": 4, "study_type": "Meta-Analysis/SR", "abstract": ""}, {"pmid": "43173860", "title": "Prognostic Impact of Subventricular Zone Involvement in Glioblastoma: A Systematic Review and Meta-Analysis.", "journal": "Cancers", "score": 4, "study_type": "Meta-Analysis/SR", "abstract": ""}, {"pmid": "43179462", "title": "Validation of whole slide imaging in cytopathology: Spotlight on FNA direct smears.", "journal": "Cancer cytopathology", "score": 4, "study_type": "RCT", "abstract": "Whole slide imaging (WSI) validation studies in cytopathology have focused mainly on exfoliative, liquid-based gynecologic preparations. Fine-needle aspiration (FNA) direct smears, characterized by three-dimensional cellular architecture, remain comparatively understudied. In this retrospective, sin"}, {"pmid": "43144788", "title": "Patients' experiences of hypereosinophilic syndrome: in-trial interviews from the NATRON Phase 3 clinical trial.", "journal": "Annals of allergy, asthma & immunology : official publicatio", "score": 3, "study_type": "RCT", "abstract": "Hypereosinophilic syndrome (HES) encompasses a group of rare disorders characterized by persistent hypereosinophilia resulting in organ dysfunction. Patients experience diverse symptoms and impacts on their quality of life (QoL). To gather insights into the experiences of patients with FIP1L1::PDGFR"}, {"pmid": "43145047", "title": "Real-Time Pressure-Based Confirmation of Nasogastric Tube Placement in Mechanically Ventilated Neurocritical Patients: A Prospective Feasibility Pilot Study.", "journal": "Nursing in critical care", "score": 3, "study_type": "RCT", "abstract": "Nasogastric feeding is essential for enteral nutrition in critically ill patients, but tube misplacement can cause serious complications, especially in mechanically ventilated neurocritical patients with artificial airways. Real-time pressure monitoring may provide dynamic information during tube ad"}, {"pmid": "43145123", "title": "Performance of multimodal large language models in vestibular evoked myogenic potential interpretation: a multi-reader, multi-case study.", "journal": "European archives of oto-rhino-laryngology : official journa", "score": 3, "study_type": "Prospective Cohort", "abstract": "Vestibular evoked myogenic potentials (VEMPs) are key electrophysiological tests for evaluating otolithic function and are central to the diagnostic workup of vestibular disorders. Their interpretation requires structured waveform analysis and clinical expertise. The diagnostic performance of multim"}, {"pmid": "43145127", "title": "Hierarchical prioritisation of laryngostroboscopic and clinical features for distinguishing malignant from benign vocal fold disease: a retrospective study of 305 patients.", "journal": "European archives of oto-rhino-laryngology : official journa", "score": 3, "study_type": "Retrospective Cohort", "abstract": "Laryngostroboscopy yields many vibratory and perceptual parameters, but their relative diagnostic weight for distinguishing malignant from benign vocal-fold disease is poorly defined. We ranked routinely collected stroboscopic, perceptual and clinical features by discriminative value and tested thei"}, {"pmid": "43145129", "title": "Voice quality and resonance characteristics in children with early and late cochlear implantation.", "journal": "European archives of oto-rhino-laryngology : official journa", "score": 3, "study_type": "Retrospective Cohort", "abstract": "The aim of this study was to compare voice quality and resonance characteristics between children who received early and late cochlear implantation using sustained vowel phonation and connected speech samples, and to examine associations between age at implantation and selected voice and nasalance p"}, {"pmid": "43145308", "title": "The multifaceted role of lncRNA LUCAT1 in human cancers: a review of molecular mechanisms and therapeutic potential.", "journal": "Cancer biology & therapy", "score": 3, "study_type": "Retrospective Cohort", "abstract": "Long noncoding RNAs (lncRNAs) are key regulators of cancer biology, and lung cancer-associated transcript 1 (LUCAT1) has emerged as an oncogenic lncRNA in multiple malignancies. This review examines the roles of LUCAT1 through ceRNA-dependent and ceRNA-independent mechanisms. As a competing endogeno"}, {"pmid": "43145325", "title": "Current evidence in application of habitat imaging analysis in head and neck cancer: a systematic review.", "journal": "BMC medical imaging", "score": 3, "study_type": "Meta-Analysis/SR", "abstract": "Habitat imaging analysis has recently been applied to head and neck cancer (HNC) imaging research for various clinical applications. This review systematically evaluated current evidence on its performance in various HNC applications, highlighting its advantages and limitations. A systematic search "}, {"pmid": "43145414", "title": "Head-up lateral positioning during emergence from anaesthesia after ambulatory adenotonsillectomy in children: protocol for a multicentre randomised controlled trial.", "journal": "Trials", "score": 3, "study_type": "RCT", "abstract": "Tonsillectomy and adenoidectomy are common paediatric surgeries, with\u2009>\u200950% of children experiencing postoperative respiratory adverse events (PRAEs). Existing mitigation strategies have limitations, and evidence on positional interventions (e.g. lateral/semi-reclined) specifically for paediatric to"}, {"pmid": "43145506", "title": "Predicting Pediatric Acute Mastoiditis Complications: Lab Tests and Machine Learning in 597 Children.", "journal": "The Laryngoscope", "score": 3, "study_type": "Retrospective Cohort", "abstract": "Acute mastoiditis (AM) in children spans a broad clinical spectrum. Early identification of high-risk cases remains challenging and often necessitates urgent computed tomography (CT) imaging. This study utilizes initial admission data and machine learning (ML) to enhance early risk stratification, a"}, {"pmid": "43146110", "title": "Mortality and Sequelae Associated with Recommendation of Routine Administration of Adjunctive Dexamethasone in the Management of Pneumococcal Meningitis.", "journal": "Clinical epidemiology", "score": 3, "study_type": "RCT", "abstract": "Since 2003, following a double-blinded, randomized, multicenter placebo-controlled trial, most European countries have recommended adjunctive dexamethasone in management of bacterial meningitis. However, the effectiveness of adjunctive dexamethasone in routine clinical setting is still debated. We a"}, {"pmid": "43146574", "title": "Sensorineural Hearing Loss and Risk of Neurodevelopmental Disorders in Children: A Multicenter Cohort Study.", "journal": "Otolaryngology--head and neck surgery : official journal of ", "score": 3, "study_type": "Prospective Cohort", "abstract": "To quantify the risk of incident neurodevelopmental disorders among children with sensorineural hearing loss compared with matched controls, and to describe documented cochlear implant and hearing aid services in this cohort. Retrospective cohort study. De-identified electronic health record data fr"}, {"pmid": "43147324", "title": "Age-related molecular profiles and clinical significance of kinase fusions in pediatric differentiated thyroid cancer.", "journal": "European journal of pediatrics", "score": 3, "study_type": "Prospective Cohort", "abstract": "Pediatric differentiated thyroid cancer (pDTC) exhibits molecular characteristics distinct from those of adult disease, but the prognostic significance of these alterations remains unclear. This study aimed to characterize age-related molecular profiles and evaluate the clinical significance of kina"}, {"pmid": "43147416", "title": "Elective Neck Dissection in Salvage Total Laryngectomy for Recurrent and Residual Laryngeal Cancer: A Retrospective Multicenter Cohort Study.", "journal": "Annals of surgical oncology", "score": 3, "study_type": "RCT", "abstract": "The role of elective neck dissection (END) during salvage total laryngectomy (STL) for clinically node-negative recurrent or residual laryngeal cancer remains controversial. We compared oncologic and functional outcomes and complications after STL with versus without END and externally validate the "}, {"pmid": "43147503", "title": "Robot-assisted nipple-sparing mastectomy: initial single-center experience in 12 consecutive cases.", "journal": "Breast cancer (Tokyo, Japan)", "score": 3, "study_type": "Retrospective Cohort", "abstract": "Robot-assisted nipple-sparing mastectomy (RNSM) offers enhanced visualization and instrument maneuverability with favorable cosmetic outcomes, but challenges remain during implementation. We report our initial institutional experience, including patient characteristics, surgical details, pathologica"}, {"pmid": "43147824", "title": "Behind the Rise of Non-Tobacco/Non-Alcohol Associated Early-Onset Oral Cavity Squamous Cell Carcinoma: Epidemiology, Risk Factors, and Emerging Insights.", "journal": "Molecular carcinogenesis", "score": 3, "study_type": "Prospective Cohort", "abstract": "Early-onset oral cavity squamous cell carcinoma (EO-OCSCC) is an emerging clinical and epidemiological phenomenon among adults \u2264\u200950 years, including in those without significant exposure to traditional risk factors, such as tobacco and alcohol consumption. We conducted a narrative review of PubMed, "}, {"pmid": "43148088", "title": "The Effects Of H.R. 1 And The State Budget On Insurance Coverage And The Remaining Uninsured In California, 2030.", "journal": "Health affairs (Project Hope)", "score": 3, "study_type": "Observational", "abstract": "In this study, we forecast the effects of federal and state policy decisions made in 2025 on health insurance enrollment in California. Using the California Simulation of Insurance Markets microsimulation model, we evaluated the impact of the 2025 federal budget reconciliation legislation, H.R. 1, a"}, {"pmid": "43148089", "title": "Implementing California's Community Health Worker Benefit: Early Experiences And Challenges.", "journal": "Health affairs (Project Hope)", "score": 3, "study_type": "Observational", "abstract": "In 2022, California added community health worker, promotora/e, and community health representative (CHW/P/R) services as a covered benefit in Med-Cal (California Medicaid). We examined early implementation of this benefit through thirteen semistructured interviews conducted during May and June 2026"}, {"pmid": "43148090", "title": "Navigating Youth Health Insurance Enrollment And Renewal Among Latino Families In California.", "journal": "Health affairs (Project Hope)", "score": 3, "study_type": "Observational", "abstract": "Many Latino families may face barriers to obtaining and maintaining youth health insurance coverage, including immigration-related fears, discrimination, and mistrust. Using 2021-22 California Health Interview Survey and Latino Youth Health Study data, we examined perceived insurance enrollment ease"}, {"pmid": "43148091", "title": "California's Medi-Cal Expansion To Undocumented Adults Was Associated With Greater Primary Care Physician Participation.", "journal": "Health affairs (Project Hope)", "score": 3, "study_type": "Observational", "abstract": "California expanded Medi-Cal, its Medicaid program, to income-eligible undocumented adults ages 50 and older in May\u00a02022 and to adults ages 26-49 in January\u00a02024. This study examined whether these expansions were followed by changes in primary care physician participation and billed primary care ser"}, {"pmid": "43148095", "title": "California Marketplace Take-Up Increased After Deductibles Were Removed And Out-Of-Pocket Expenses Were Reduced.", "journal": "Health affairs (Project Hope)", "score": 3, "study_type": "Observational", "abstract": "An enduring challenge for policy makers has been affordability of premiums and out-of-pocket expenses in Affordable Care Act Marketplace plans. In 2024, California implemented state-funded enhanced cost-sharing reduction (CSR) silver plans in its ACA Marketplace plan, Covered California, eliminating"}, {"pmid": "43148097", "title": "Toward Affordable Health Care In California: Offset Credits To Accelerate Value-Based Care In Integrated Delivery Systems.", "journal": "Health affairs (Project Hope)", "score": 3, "study_type": "Observational", "abstract": "California is implementing spending growth targets to make health care more affordable. Spending growth targets are a blunt instrument that does not change how organizations earn their revenue or how they spend it. We propose that California use its targets as a forcing function to change the underl"}, {"pmid": "43148098", "title": "Using Medicaid To Address Health-Related Social Needs: Early Lessons Learned From California's Community Supports.", "journal": "Health affairs (Project Hope)", "score": 3, "study_type": "Observational", "abstract": "In 2022, California used the \"in lieu of services and settings\" authority within its Section 1915(b) Medicaid waiver and its Section 1115 waiver authority to implement fourteen health-related social needs services in Medicaid managed care. Six services address housing-related needs, and the remainde"}, {"pmid": "43148100", "title": "Sustaining California's Health Policy Achievements While Confronting Its Challenges.", "journal": "Health affairs (Project Hope)", "score": 3, "study_type": "Observational", "abstract": "California is a national leader in health care innovation. Among its achievements, the state has expanded Medicaid, implemented delivery system reform, launched the Master Plan for Aging, established the Office of Health Care Affordability, and made major investments in behavioral health. Supported "}, {"pmid": "43148103", "title": "Medi-Cal Expansion: Modest Increase In Coverage For Noncitizens, 2017-24.", "journal": "Health affairs (Project Hope)", "score": 3, "study_type": "Observational", "abstract": "California's Medicaid expansion for undocumented adults yielded a modest 3.0-percentage-point insurance coverage increase for noncitizens (relative to citizens) between 2017 and 2024. However, nearly one in five noncitizens remained uninsured as of 2024, a number that is expected to grow."}, {"pmid": "43149008", "title": "Diagnostic Performance of Biopsy Recommendation Criteria of Ultrasound Risk Stratification Systems for Pediatric Thyroid Nodules: A Systematic Review and Meta-Analysis.", "journal": "Korean journal of radiology", "score": 3, "study_type": "Meta-Analysis/SR", "abstract": "To summarize and compare the diagnostic test accuracy (DTA) of the biopsy recommendation criteria of four ultrasound (US) risk-stratification systems (RSSs)-American College of Radiology Thyroid Imaging Reporting and Data System (ACR TI-RADS), American Thyroid Association (ATA), Korean Thyroid Imagi"}, {"pmid": "43149058", "title": "Preventable life-threatening infection: severe tetanus with a suspected occult otogenic portal of entry in a child.", "journal": "BMJ case reports", "score": 3, "study_type": "Observational", "abstract": ""}, {"pmid": "43149065", "title": "Reconstructing the adult airway: a customised surgical strategy for acquired laryngotracheal stenosis.", "journal": "BMJ case reports", "score": 3, "study_type": "Observational", "abstract": ""}, {"pmid": "43149302", "title": "Are parental consanguinity and antenatal secondhand smoke exposure associated with non-syndromic orofacial clefts in children? A hospital-based case-control study in Karachi, Pakistan.", "journal": "BMJ open", "score": 3, "study_type": "Case Series", "abstract": ""}, {"pmid": "43149444", "title": "Corrigendum to \"Acute mastoiditis in children during the Covid era: A systematic review and meta-analysis\" [Int. J. Pediatr. Otorhinolaryngol. 198, (2025), 112613, https://doi.org/10.1016/j.ijporl.2025.112613].", "journal": "International journal of pediatric otorhinolaryngology", "score": 3, "study_type": "Meta-Analysis/SR", "abstract": ""}, {"pmid": "43150315", "title": "Intranodular vascularity and microcalcifications in thyroid nodules: correlation with histopathological malignancy.", "journal": "Thyroid research", "score": 3, "study_type": "Prospective Cohort", "abstract": "Thyroid nodule assessment relies mainly on ultrasound morphology and cytological classification, yet indeterminate cytology, particularly Bethesda category III, remains a frequent diagnostic challenge. The clinical value of intranodular vascularity in this setting is less clearly defined. To investi"}, {"pmid": "43150445", "title": "The analgesic efficacy of erector spinae plane block for modified radical mastectomy: A meta-analysis of randomized controlled trials.", "journal": "Medicine", "score": 3, "study_type": "Meta-Analysis/SR", "abstract": "A substantial proportion of patients experience moderate-to-severe pain following modified radical mastectomy (MRM) for breast cancer; however, the analgesic efficacy of erector spinae plane block (ESPB) in this population remains unclear. This meta-analysis was conducted to evaluate the analgesic e"}, {"pmid": "43150538", "title": "Systematic review and meta-analysis of blood VEGF and EPO levels in adults with obstructive sleep apnea.", "journal": "Medicine", "score": 3, "study_type": "Meta-Analysis/SR", "abstract": "Obstructive sleep apnea (OSA) is linked to an increased risk of both cardiovascular conditions and certain cancers, as elevated levels of vascular endothelial growth factor (VEGF) and erythropoietin (EPO) can promote angiogenesis and improve tissue oxygenation, potentially exacerbating cardiovascula"}, {"pmid": "43151043", "title": "Diagnostic accuracy of node-RADS for lymph node metastasis in breast cancer and thyroid cancer: a systematic review and meta-analysis.", "journal": "Frontiers in oncology", "score": 3, "study_type": "Meta-Analysis/SR", "abstract": "This study systematically assesses the diagnostic accuracy of Node Reporting and Data System (Node-RADS) for lymph node (LN) metastasis in breast cancer (BC) and thyroid cancer (TC) via meta-analysis. PubMed, Embase, Cochrane Library, and Web of Science were searched for clinical studies. BC and TC "}, {"pmid": "43151091", "title": "Vestibular-Cochlear Implant (VICI): Protocol of an exploratory proof-of-principle study on electrical otolith stimulation in Parkinson's disease.", "journal": "Frontiers in neurology", "score": 3, "study_type": "RCT", "abstract": "Parkinson's disease (PD) is a progressive neurodegenerative disorder characterized by motor and non-motor impairments, including postural instability and gait disturbances. Emerging evidence suggests that vestibular dysfunction, particularly involving the otolith organs, may contribute to these symp"}, {"pmid": "43151649", "title": "Airway management in the intermittently obstructed airway: a narrative review of obstructive fibrinous tracheal pseudomembranes, inhaled foreign bodies and intraluminal airway tumours.", "journal": "Frontiers in medicine", "score": 3, "study_type": "RCT", "abstract": "Most airway algorithms are built around fixed lesions: a narrowing whose calibre is the same at the beginning and at the end of the respiratory cycle. A less familiar group does not. An obstructive fibrinous tracheal pseudomembrane that has partially detached from the tracheal wall, a mobile inhaled"}, {"pmid": "43151994", "title": "Effect of \u03c9-3/HMB-Enriched Nutrition on Nutritional Status, Toxicity, and QoL in Patients with Advanced Esophageal Cancer Receiving Chemoimmunotherapy: A Retrospective Cohort Study.", "journal": "Drug design, development and therapy", "score": 3, "study_type": "RCT", "abstract": "Patients with advanced esophageal cancer receiving first-line chemoimmunotherapy often experience malnutrition and treatment toxicity. We evaluated whether an \u03c9-3 fatty acid-enriched formula plus separate \u03b2-hydroxy-\u03b2-methylbutyrate (HMB) supplementation was associated with nutritional status, toxici"}, {"pmid": "43152166", "title": "Impact of Hospitalization on Treatment Duration in At-Risk Oropharyngeal Cancer Patients.", "journal": "Laryngoscope investigative otolaryngology", "score": 3, "study_type": "Retrospective Cohort", "abstract": "We examined whether hospitalization during definitive radiation or chemoradiation for oropharyngeal squamous cell carcinoma (OPSCC) in at-risk patients contributes to prolonged treatment duration or adversely impacts oncologic outcomes. We retrospectively reviewed patients with OPSCC treated with cu"}, {"pmid": "43152364", "title": "The Pittsburgh Clinical Correlate Score: A Novel 4-Point Score in Alveolar Bone Graft Evaluation.", "journal": "The Cleft palate-craniofacial journal : official publication", "score": 3, "study_type": "RCT", "abstract": "ObjectiveTo evaluate the reliability of the Pittsburgh Clinical Correlate Score (PCCS), a novel 4-point score that classifies alveolar bone graft (ABG) outcomes according to clinical recommendations.DesignRetrospective cohort study with an internal reliability phase and a blinded external validation"}, {"pmid": "43152701", "title": "Optimizing treatment by a structured phone recall for patients with moderate-to-severe obstructive sleep apnea.", "journal": "Dental and medical problems", "score": 3, "study_type": "RCT", "abstract": "Obstructive sleep apnea (OSA) is generally a chronic condition that, if left untreated, increases the risk of secondary diseases and accidents. Treatment is indicated for symptomatic OSA as well as moderatetosevere OSA, and the treatment strategy should be individualized based on disease severity, c"}, {"pmid": "43152735", "title": "Association of TIMP3 expression in tumor nest with postoperative chemoradiotherapy in patients with HPV-negative or late-stage oral and oropharyngeal squamous cell carcinoma.", "journal": "Journal of cancer research and therapeutics", "score": 3, "study_type": "Retrospective Cohort", "abstract": "This study aimed to evaluate the association between TIMP3 expression and clinical outcomes of patients with oral and oropharyngeal squamous cell carcinoma (OOSCC) after surgery. A retrospective cohort of 125 primary patients who underwent surgery was constructed. P16 immunohistochemistry was used t"}, {"pmid": "43153077", "title": "Diagnostic accuracy of ultrasonography for depth of invasion in early oral tongue squamous cell carcinoma: an updated systematic review and meta-analysis.", "journal": "Oral radiology", "score": 3, "study_type": "Meta-Analysis/SR", "abstract": "Depth of invasion (DOI) determines T classification and informs the decision to add elective neck dissection in early oral tongue squamous cell carcinoma, yet it is difficult to estimate accurately before surgery. We conducted an updated systematic review and diagnostic test accuracy meta-analysis o"}, {"pmid": "43153148", "title": "Chiari malformation type I with syringomyelia: a systematic review and meta-analysis comparing posterior fossa decompression with and without duraplasty.", "journal": "Neurosurgical review", "score": 3, "study_type": "Meta-Analysis/SR", "abstract": "Comparative evidence on posterior fossa decompression with duraplasty (PFDD) versus without duraplasty (PFD) in Chiari malformation type I with syringomyelia remains limited, particularly for clinical and safety outcomes, leaving the optimal surgical strategy uncertain. This systematic review and me"}, {"pmid": "43153480", "title": "Clinical and genetic characterization of primary ciliary dyskinesia in a Chinese cohort: An observational cohort study.", "journal": "PLoS medicine", "score": 3, "study_type": "Prospective Cohort", "abstract": "Primary ciliary dyskinesia (PCD) is a rare inherited disorder of motile cilia with marked clinical and genetic heterogeneity. Chinese populations remain underrepresented in PCD cohorts, limiting understanding of population-specific variant spectra and genotype-phenotype associations within the globa"}, {"pmid": "43153912", "title": "Immune checkpoint inhibitor-induced ototoxicity in melanoma: A multicentre case series and structured narrative review.", "journal": "European journal of cancer (Oxford, England : 1990)", "score": 3, "study_type": "Retrospective Cohort", "abstract": "Immune checkpoint inhibitor (ICI)-induced ototoxicity is rare and under-recognised, causing potentially permanent hearing loss, tinnitus and vertigo. Unlike most immune-related adverse events, no management guidelines exist. We retrospectively analysed four cases of ICI-associated ototoxicity in met"}, {"pmid": "43154671", "title": "Impact of Socioeconomic Status on Outcomes After Facial Trauma: A TriNetX Retrospective Study.", "journal": "The Laryngoscope", "score": 3, "study_type": "Prospective Cohort", "abstract": "To evaluate the association between socioeconomic status (SES) and the incidence, patterns, and postoperative outcomes of facial trauma across age groups. This retrospective matched-cohort study used the TriNetX Research Network to stratify emergency department (ED) patients by SES. Cohorts were pro"}, {"pmid": "43154688", "title": "Plasma cell-free Epstein-Barr virus DNA trajectories identify an unfavorable molecular response phenotype during immunotherapy in locoregionally advanced nasopharyngeal carcinoma.", "journal": "Journal for immunotherapy of cancer", "score": 3, "study_type": "Prospective Cohort", "abstract": "Emerging evidence suggests that clinical interpretation of circulating tumor DNA (ctDNA) requires a treatment-specific framework, as different therapeutic modalities induce distinct patterns of tumor cell death, immune activation, and ctDNA clearance. Immunotherapy has revolutionized cancer treatmen"}, {"pmid": "43154799", "title": "Intraoperative Cochlear Nerve Testing and Cochlear Implant Outcomes After Acoustic Tumor Removal.", "journal": "The Laryngoscope", "score": 3, "study_type": "Prospective Cohort", "abstract": "To determine whether the intraoperative auditory nerve test system (ANTS) response is associated with clinical characteristics and predicts postoperative audiological outcomes after simultaneous cochlear implantation (CI) following acoustic tumor (AT) removal. This prospective study included 15 adul"}, {"pmid": "43155300", "title": "Diagnostic immunohistochemical and molecular landscape of secretory carcinoma of the salivary glands: a systematic review and proposed diagnostic algorithm.", "journal": "Journal of molecular histology", "score": 3, "study_type": "Meta-Analysis/SR", "abstract": "To evaluate immunohistochemical and molecular features of secretory carcinoma (SC) and identify reliable diagnostic markers for its differentiation from histological mimics. A systematic analysis of published studies was conducted using electronic databases including PubMed, Medline, Embase and Goog"}, {"pmid": "43155370", "title": "Air pollution and head and neck cancer: systematic review and meta-analysis.", "journal": "Environmental science and pollution research international", "score": 3, "study_type": "Meta-Analysis/SR", "abstract": "Air pollution has been associated with cancer. However, there is limited research for head and neck cancer (HNC). A systematic review and meta-analysis was conducted with Embase, OVID Medline, and Scopus from database inception through April 2026. Risk of bias was assessed using the Risk of Bias in "}, {"pmid": "43155393", "title": "Nasal Eosinophil-Derived Neurotoxin (EDN) is a Biomarker Associated With Type 2 Inflammation and Eosinophilic Airway Disease.", "journal": "Allergy", "score": 3, "study_type": "Prospective Cohort", "abstract": "Type 2 airway inflammation defines allergic rhinitis (AR), allergic asthma, and chronic rhinosinusitis (CRS). We measured eosinophilic and neutrophilic granule proteins in nasal mucosal lining fluid (MLF) and serum and compared them to blood eosinophil counts (BEC) in airway diseases. Nasal MLF (sam"}, {"pmid": "43155830", "title": "Endocannabinoid system dysregulation in oral diseases: mechanistic insights and therapeutic modulation.", "journal": "Journal of cannabis research", "score": 3, "study_type": "RCT", "abstract": "Chronic inflammatory and neoplastic diseases of the oral cavity, including periodontitis, oral lichen planus (OLP), oral squamous cell carcinoma (OSCC), and oral mucositis, represent a significant global health burden. Current therapeutic strategies face limitations such as disease recurrence, adver"}, {"pmid": "43156070", "title": "[Evaluation of the effects of Twin-block appliances in children with skeletal Class\u2161malocclusion and mandibular retrusion: a randomized controlled study].", "journal": "Shanghai kou qiang yi xue = Shanghai journal of stomatology", "score": 3, "study_type": "RCT", "abstract": "To evaluate the effects of Twin-block appliance in children with skeletal Class\u2161malocclusion and mandibular retrusion. A total of 85 children with skeletal Class\u2161malocclusion and mandibular retrusion admitted from March 2022 to March 2024 were selected and randomly divided into the straight-wire gro"}, {"pmid": "43156090", "title": "Noninvasive Neurally Adjusted Ventilatory Assist (NIV-NAVA) in Preterm Neonates - A Scoping Review of Primary Studies.", "journal": "Pediatric pulmonology", "score": 3, "study_type": "RCT", "abstract": "To map and summarize the current evidence on noninvasive neurally adjusted ventilatory assist (NIV-NAVA) in preterm neonates, including its indications, comparator modes of respiratory support and reported main outcomes. We conducted a scoping review according to PRISMA-ScR guidelines. PubMed, Web o"}, {"pmid": "43156911", "title": "Application-Based and Traditional Articulation Therapy With Telepractice for Children With Cleft Lip and Palate: A Randomized Controlled Trial.", "journal": "Scientifica", "score": 3, "study_type": "RCT", "abstract": "Telepractice (TP) for speech therapy was a common approach to treat articulation disorders after surgical correction in children with cleft palate with/without cleft lip (CP\u2009\u00b1\u2009L). Application-based articulation therapy is a tool that can use advances in technology for speech services. The aim of thi"}, {"pmid": "43157217", "title": "Obesity, sleep, and cardiometabolic health in pediatric and transitional congenital heart disease: a lifespan perspective.", "journal": "Frontiers in pediatrics", "score": 3, "study_type": "RCT", "abstract": "Advances in surgical, catheter-based, and medical care have transformed congenital heart disease (CHD) into a lifelong chronic condition, with over 90% of patients surviving into adulthood. Consequently, long-term prognosis in adult congenital heart disease (ACHD) is governed not only by residual st"}, {"pmid": "43157342", "title": "Basilar artery entrapment in a clival fracture presenting with hemorrhage: First successful endoscopic endonasal wrapping.", "journal": "Surgical neurology international", "score": 3, "study_type": "RCT", "abstract": "Basilar artery incarceration within a clival fracture is a rare traumatic condition. The herniated arterial segment, typically located deep within the sphenoid sinus and wedged between the fracture fragments, poses diagnostic and therapeutic challenges. Although radiological findings have been descr"}, {"pmid": "43157499", "title": "Pituitary blastoma presenting as pituitary apoplexy and acute ischemic stroke in an infant: A case report and review of literature.", "journal": "Surgical neurology international", "score": 3, "study_type": "RCT", "abstract": "Pituitary blastoma (PitB) is a very rare embryonal tumor that arises from the anterior part of the pituitary gland (adenohypophysis) and usually presents in infants. The neoplasm has been seen to have a strong association with DICER1 tumor predisposition syndrome. Since its description in 2008, fewe"}, {"pmid": "43157509", "title": "Tegileridine-Based Patient-Controlled Analgesia Compared with Sufentanil and Oxycodone After Metabolic and Bariatric Surgery: A Four-Arm Randomized Clinical Trial with Exploratory Dose Evaluation.", "journal": "Drug design, development and therapy", "score": 3, "study_type": "RCT", "abstract": "Tegileridine is a biased \u03bc-opioid receptor agonist that selectively activates the G protein signaling pathway over the \u03b2-arrestin-2 signaling pathway, potentially providing effective analgesia with a favorable safety profile. This single-center, randomized, active-controlled study primarily aimed to"}, {"pmid": "43158312", "title": "ACS NSQIP Pediatric Risk Calculator Performance in Pediatric Airway Reconstruction.", "journal": "The Laryngoscope", "score": 3, "study_type": "Prospective Cohort", "abstract": "To externally validate the ACS NSQIP-P risk calculator for predicting 30-day complications after pediatric open airway reconstruction, including laryngotracheal reconstruction, cricotracheal resection, and tracheal resection/tracheoplasty. We conducted a retrospective cohort study of pediatric open "}, {"pmid": "43158375", "title": "The effectiveness of additive manufacturing specimens in training temporal bone surgery.", "journal": "The Journal of laryngology and otology", "score": 3, "study_type": "RCT", "abstract": "Additive manufacturing temporal bone models are emerging as an alternatives training method in otolaryngology. This study investigated whether training with additive manufacturing temporal bone specimens improved mastoidectomy skills on virtual reality simulation. Eleven ENT registrars first perform"}, {"pmid": "43158662", "title": "Comparative effectiveness of surgical-assisted orthodontic approaches on rate of orthodontic tooth movement during canine retraction with fixed appliances: A systematic review incorporating a network meta-analysis.", "journal": "American journal of orthodontics and dentofacial orthopedics", "score": 3, "study_type": "Meta-Analysis/SR", "abstract": "This systematic review and network meta-analysis assessed the effectiveness of surgical-assisted interventions on the rate of tooth movement during canine retraction with orthodontic fixed appliances. An unrestricted literature search was conducted across 8 databases until November 2025. Randomized "}, {"pmid": "43159207", "title": "Overall Symptom Severity and SNOT-22 Score Criteria for the Classification of Chronic Rhinosinusitis Symptom Severity and Remission.", "journal": "International forum of allergy & rhinology", "score": 3, "study_type": "Observational", "abstract": "The objective of this study was to determine Overall Symptom Severity (OSS) and SNOT-22 score thresholds for the classification of chronic rhinosinusitis (CRS) symptom severity and as symptom criteria for CRS remission. This was a multicenter, international study with 452 CRS patients recruited from"}, {"pmid": "43159563", "title": "Cell-free DNA and circulating BRAF p.V600E as dynamic biomarkers for disease monitoring in BRAF-mutant anaplastic thyroid cancer: a prospective study.", "journal": "European journal of endocrinology", "score": 3, "study_type": "Prospective Cohort", "abstract": "In BRAF-mutant anaplastic thyroid cancer (ATC), dabrafenib and trametinib (DT) has significantly improved patients' survival. However, imaging techniques often fail to detect minimal residual disease or early relapse. Liquid biopsy enables minimally invasive monitoring of cell-free DNA (cfDNA) and c"}, {"pmid": "43159642", "title": "Phase III Randomized Study of Physician's Choice Therapy Versus Best Supportive Care in Second-Line or Later Head and Neck Cancer With Poor Performance Status.", "journal": "JCO global oncology", "score": 3, "study_type": "RCT", "abstract": "To evaluate the efficacy and safety of physician's choice therapy (PCT) compared with best supportive care (BSC) in patients with head and neck squamous cell carcinoma (HNSCC) and poor performance status (PPS). The present randomized, open-label, controlled trial enrolled 66 adults (\u226518 years) with "}, {"pmid": "43160128", "title": "Topical intranasal steroids versus watchful waiting for otitis media with effusion in children: A randomized controlled trial assessing hearing outcomes.", "journal": "International journal of pediatric otorhinolaryngology", "score": 3, "study_type": "RCT", "abstract": "Otitis media with effusion (OME) is one of the causes of reversible childhood hearing impairment that has an impact on speech, language development, and academic performance. Watchful waiting is advised by other international guidelines as an alternative over three months in otherwise healthy childr"}, {"pmid": "43160150", "title": "Clinical and polysomnographic correlates of reduced REM sleep atonia in the DREAMER cohort.", "journal": "Sleep medicine", "score": 3, "study_type": "Prospective Cohort", "abstract": "To determine whether reduced REM sleep atonia in adults without clinically manifest REM sleep behavior disorder (RBD) is associated with a distinct clinical or polysomnographic profile, and whether associations are robust across categorical and continuous REM Atonia Index (RAI) analyses. We analyzed"}, {"pmid": "43160219", "title": "Disparities in Survival and Mortality Risk Among Patients With Oral Cavity and Pharynx Cancer in Puerto Rico.", "journal": "Cancer reports (Hoboken, N.J.)", "score": 3, "study_type": "Retrospective Cohort", "abstract": "Cancer of the oral cavity and pharynx (OCPC) represents a significant health burden in Puerto Rico. Disparities in survival and mortality risk have not been previously examined in this population. This study aims to describe clinical and sociodemographic characteristics, survival rates, and risk of "}, {"pmid": "43160250", "title": "Comparison of International/National Guidelines on Delineation of Target Volumes for Nasopharyngeal Carcinoma: Convergence and Divergence of Recommendations.", "journal": "International journal of radiation oncology, biology, physic", "score": 3, "study_type": "Meta-Analysis/SR", "abstract": "Although consensus guidelines to standardize radiation therapy planning for nasopharyngeal carcinoma provide valuable references, multiple international/national guidelines have been published. However, there are marked variations in recommendations from different guidelines. This systematic review "}, {"pmid": "43160305", "title": "Midline versus paramedian mandibulotomy for oncologic access: A systematic review of surgical morbidity and functional outcomes.", "journal": "Journal of stomatology, oral and maxillofacial surgery", "score": 3, "study_type": "Meta-Analysis/SR", "abstract": "The optimal site for access mandibulotomy in oral and oropharyngeal cancer surgery remains debated. This systematic review compared morbidity and functional outcomes after midline and paramedian mandibulotomy. PubMed, Scopus, and Web of Science were searched on 16 October 2026. Of 2,699 screened rec"}, {"pmid": "43160704", "title": "Budesonide-Co-Trimoxazole Therapy and Outcomes After Tracheal and Cricotracheal Reconstruction.", "journal": "The Laryngoscope", "score": 3, "study_type": "Prospective Cohort", "abstract": "To evaluate whether postoperative inhaled budesonide, alone or combined with oral co-trimoxazole, is associated with improved airway outcomes after tracheal and cricotracheal resection. Retrospective cohort study of 115 adults who underwent tracheal or cricotracheal resection with primary end-to-end"}]}
+</script>
+<script>
+(function() {
+  document.querySelectorAll('.copy-pmid').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var pmid = btn.getAttribute('data-pmid');
+      navigator.clipboard.writeText(pmid).then(function() {
+        var original = btn.textContent;
+        btn.textContent = '✓ Copied!';
+        setTimeout(function() { btn.textContent = original; }, 1500);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
